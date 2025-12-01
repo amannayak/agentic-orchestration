@@ -1,0 +1,236 @@
+{
+  "PROD-1001": {
+    "name": "Bluetooth Headphones X200",
+    "category": "Audio",
+    "short_description": "Wireless over-ear Bluetooth headphones with 30-hour battery life and active noise cancellation.",
+    "details": {
+      "brand": "SoundWave",
+      "color": "Black",
+      "battery_life_hours": 30,
+      "noise_cancelling": true,
+      "wireless": true,
+      "warranty_months": 24
+    },
+    "pricing": {
+      "currency": "EUR",
+      "price": 89.99
+    },
+    "return_policy": {
+      "return_window_days": 30,
+      "restocking_fee_percent": 0,
+      "notes": "Full refund within 30 days if returned in original condition with all accessories."
+    },
+    "faq": [
+      {
+        "question": "Can I return these headphones?",
+        "answer": "Yes, you can return the Bluetooth Headphones X200 within 30 days of delivery for a full refund if they are in original condition."
+      },
+      {
+        "question": "Can I pair the headphones with my phone and laptop at the same time?",
+        "answer": "Yes, the X200 supports multi-point Bluetooth and can stay connected to two devices simultaneously."
+      }
+    ]
+  },
+  "PROD-1002": {
+    "name": "Wireless Mouse M15",
+    "category": "Accessories",
+    "short_description": "Ergonomic wireless mouse with silent clicks and adjustable DPI.",
+    "details": {
+      "brand": "ClickPro",
+      "color": "Grey",
+      "dpi_range": "800-3200",
+      "wireless": true,
+      "battery_type": "AA",
+      "warranty_months": 12
+    },
+    "pricing": {
+      "currency": "EUR",
+      "price": 24.99
+    },
+    "return_policy": {
+      "return_window_days": 30,
+      "restocking_fee_percent": 0,
+      "notes": "Mouse can be returned within 30 days for a full refund."
+    },
+    "faq": [
+      {
+        "question": "Does this mouse work with Mac and Windows?",
+        "answer": "Yes, the Wireless Mouse M15 works with Windows, macOS and most Linux systems without additional drivers."
+      }
+    ]
+  },
+  "PROD-1003": {
+    "name": "Noise Cancelling Earbuds S10",
+    "category": "Audio",
+    "short_description": "True wireless earbuds with active noise cancellation and IPX4 water resistance.",
+    "details": {
+      "brand": "QuietBeat",
+      "color": "White",
+      "battery_life_hours": 6,
+      "battery_life_with_case_hours": 24,
+      "noise_cancelling": true,
+      "wireless": true,
+      "water_resistance": "IPX4",
+      "warranty_months": 24
+    },
+    "pricing": {
+      "currency": "EUR",
+      "price": 129.99
+    },
+    "return_policy": {
+      "return_window_days": 14,
+      "restocking_fee_percent": 10,
+      "notes": "Earbuds can be returned within 14 days; a 10% restocking fee applies once the hygiene seal is broken."
+    },
+    "faq": [
+      {
+        "question": "Can I use a single earbud at a time?",
+        "answer": "Yes, either the left or right earbud can be used independently for calls or music."
+      }
+    ]
+  },
+  "PROD-1004": {
+    "name": "Smartphone Stand Flex",
+    "category": "Accessories",
+    "short_description": "Adjustable aluminium smartphone stand for desks.",
+    "details": {
+      "brand": "DeskMate",
+      "color": "Silver",
+      "material": "Aluminium",
+      "adjustable_height": true,
+      "foldable": true,
+      "warranty_months": 12
+    },
+    "pricing": {
+      "currency": "EUR",
+      "price": 14.99
+    },
+    "return_policy": {
+      "return_window_days": 30,
+      "restocking_fee_percent": 0,
+      "notes": "Can be returned within 30 days if undamaged."
+    },
+    "faq": [
+      {
+        "question": "Does this fit large phones?",
+        "answer": "Yes, it fits most smartphones up to 7 inches in screen size."
+      }
+    ]
+  },
+  "PROD-1005": {
+    "name": "Mechanical Keyboard K90",
+    "category": "Peripherals",
+    "short_description": "Full-size mechanical keyboard with DE layout and RGB lighting.",
+    "details": {
+      "brand": "KeyForge",
+      "color": "Black",
+      "switch_type": "Brown",
+      "layout": "DE",
+      "backlight": "RGB",
+      "warranty_months": 24
+    },
+    "pricing": {
+      "currency": "EUR",
+      "price": 139.99
+    },
+    "return_policy": {
+      "return_window_days": 30,
+      "restocking_fee_percent": 5,
+      "notes": "A 5% restocking fee applies if the keyboard shows visible signs of wear."
+    },
+    "faq": [
+      {
+        "question": "Is this keyboard loud?",
+        "answer": "Brown switches are tactile and quieter than blue switches, but not completely silent."
+      }
+    ]
+  },
+  "PROD-1006": {
+    "name": "4K Monitor 27\" Vision27",
+    "category": "Displays",
+    "short_description": "27-inch 4K IPS monitor with 60Hz refresh rate and USB-C.",
+    "details": {
+      "brand": "VisionTech",
+      "size_inches": 27,
+      "resolution": "3840x2160",
+      "panel_type": "IPS",
+      "refresh_rate_hz": 60,
+      "ports": [
+        "HDMI",
+        "DisplayPort",
+        "USB-C"
+      ],
+      "warranty_months": 36
+    },
+    "pricing": {
+      "currency": "EUR",
+      "price": 329.99
+    },
+    "return_policy": {
+      "return_window_days": 30,
+      "restocking_fee_percent": 10,
+      "notes": "Monitor must be returned in original packaging to avoid panel damage."
+    },
+    "faq": [
+      {
+        "question": "Does the USB-C port support power delivery?",
+        "answer": "Yes, the USB-C port supports up to 65W power delivery for compatible laptops."
+      }
+    ]
+  },
+  "PROD-1007": {
+    "name": "USB-C Charger 60W",
+    "category": "Accessories",
+    "short_description": "Compact 60W USB-C wall charger with fast charging.",
+    "details": {
+      "brand": "ChargeMax",
+      "color": "White",
+      "power_watts": 60,
+      "ports": 1,
+      "warranty_months": 18
+    },
+    "pricing": {
+      "currency": "EUR",
+      "price": 29.99
+    },
+    "return_policy": {
+      "return_window_days": 30,
+      "restocking_fee_percent": 0,
+      "notes": "Full refund within 30 days for functional or cosmetic issues."
+    },
+    "faq": [
+      {
+        "question": "Is this charger safe for my laptop?",
+        "answer": "Yes, it is compatible with most USB-C laptops up to 60W and follows USB-PD standards."
+      }
+    ]
+  },
+  "PROD-1008": {
+    "name": "Laptop Backpack UrbanPro",
+    "category": "Bags",
+    "short_description": "Water-resistant laptop backpack for 15.6\" laptops.",
+    "details": {
+      "brand": "UrbanCarry",
+      "color": "Dark Blue",
+      "fits_laptop_inches": 15.6,
+      "water_resistant": true,
+      "anti_theft_pocket": true,
+      "warranty_months": 12
+    },
+    "pricing": {
+      "currency": "EUR",
+      "price": 59.99
+    },
+    "return_policy": {
+      "return_window_days": 30,
+      "restocking_fee_percent": 0,
+      "notes": "Backpack must be returned clean and undamaged."
+    },
+    "faq": [
+      {
+        "question": "Can this backpack be used as cabin luggage?",
+        "answer": "Yes, UrbanPro is within the cabin baggage limits for most airlines."
+      }
+    ]
+  }
+}

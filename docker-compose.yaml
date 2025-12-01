@@ -10,7 +10,7 @@ services:
     command: ["redis-server", "--appendonly", "yes"]
 
   qdrant:
-    image: qdrant/qdrant:latest
+    image: qdrant/qdrant:v1.16
     container_name: qdrant
     restart: always
     ports:
