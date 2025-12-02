@@ -8,7 +8,8 @@
     "customer_id": "CUST-001",
     "shipping_address": "Example Street 1, 10115 Berlin, Germany",
     "tracking_number": "TRK-1001",
-    "estimated_delivery_date": "2025-12-04"
+    "estimated_delivery_date": "2025-12-04",
+    "last_updated": "2025-11-30T22:00:00Z"
   },
   "ORD-0002": {
     "product_id": "PROD-1001",
@@ -19,7 +20,8 @@
     "customer_id": "CUST-002",
     "shipping_address": "Sample Allee 5, 50667 Köln, Germany",
     "tracking_number": "TRK-1002",
-    "estimated_delivery_date": "2025-12-03"
+    "estimated_delivery_date": "2025-12-03",
+    "last_updated": "2025-11-29T09:00:00Z"
   },
   "ORD-0003": {
     "product_id": "PROD-1006",
@@ -30,7 +32,8 @@
     "customer_id": "CUST-001",
     "shipping_address": "Example Street 1, 10115 Berlin, Germany",
     "tracking_number": "TRK-1003",
-    "estimated_delivery_date": "2025-12-02"
+    "estimated_delivery_date": "2025-12-02",
+    "last_updated": "2025-11-29T09:00:00Z"
   },
   "ORD-0004": {
     "product_id": "PROD-1002",
@@ -41,7 +44,8 @@
     "customer_id": "CUST-003",
     "shipping_address": "Hauptstraße 10, 20095 Hamburg, Germany",
     "tracking_number": "TRK-1004",
-    "estimated_delivery_date": "2025-11-29"
+    "estimated_delivery_date": "2025-11-29",
+    "last_updated": "2025-11-29T09:00:00Z"
   },
   "ORD-0005": {
     "product_id": "PROD-1005",
@@ -52,7 +56,8 @@
     "customer_id": "CUST-002",
     "shipping_address": "Sample Allee 5, 50667 Köln, Germany",
     "tracking_number": "TRK-1005",
-    "estimated_delivery_date": "2025-11-27"
+    "estimated_delivery_date": "2025-11-27",
+    "last_updated": "2025-11-29T09:00:00Z"
   },
   "ORD-0006": {
     "product_id": "PROD-1004",
@@ -63,7 +68,8 @@
     "customer_id": "CUST-004",
     "shipping_address": "Karlplatz 3, 80335 München, Germany",
     "tracking_number": "TRK-1006",
-    "estimated_delivery_date": "2025-11-26"
+    "estimated_delivery_date": "2025-11-26",
+    "last_updated": "2025-11-29T09:00:00Z"
   },
   "ORD-0007": {
     "product_id": "PROD-1007",
@@ -74,7 +80,8 @@
     "customer_id": "CUST-001",
     "shipping_address": "Example Street 1, 10115 Berlin, Germany",
     "tracking_number": "TRK-1007",
-    "estimated_delivery_date": "2025-11-23"
+    "estimated_delivery_date": "2025-11-23",
+    "last_updated": "2025-11-29T09:00:00Z"
   },
   "ORD-0008": {
     "product_id": "PROD-1008",
@@ -85,7 +92,8 @@
     "customer_id": "CUST-003",
     "shipping_address": "Hauptstraße 10, 20095 Hamburg, Germany",
     "tracking_number": "TRK-1008",
-    "estimated_delivery_date": "2025-12-01"
+    "estimated_delivery_date": "2025-12-01",
+    "last_updated": "2025-11-29T09:00:00Z"
   },
   "ORD-0009": {
     "product_id": "PROD-1003",
@@ -96,7 +104,8 @@
     "customer_id": "CUST-005",
     "shipping_address": "Ringstraße 7, 44135 Dortmund, Germany",
     "tracking_number": "TRK-1009",
-    "estimated_delivery_date": "2025-11-10"
+    "estimated_delivery_date": "2025-11-10",
+    "last_updated": "2025-11-29T09:00:00Z"
   },
   "ORD-0010": {
     "product_id": "PROD-1003",
@@ -107,6 +116,7 @@
     "customer_id": "CUST-006",
     "shipping_address": "Brunnenweg 12, 60594 Frankfurt am Main, Germany",
     "tracking_number": "TRK-1010",
-    "estimated_delivery_date": "2025-12-05"
+    "estimated_delivery_date": "2025-12-05",
+    "last_updated": "2025-11-29T09:00:00Z"
   }
 }
