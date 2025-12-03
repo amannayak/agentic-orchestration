@@ -15,62 +15,123 @@ This system demonstrates a **hierarchical multi-agent architecture** where an or
 
 ## 🏗️ Architecture
 
+### System Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant API as FastAPI<br/>:8081
+    participant Orch as Orchestrator<br/>Agent
+    participant LLM as LLM API<br/>(OpenAI/Gemini/Claude)
+    participant Track as Tracking<br/>Agent
+    participant Cancel as Cancellation<br/>Agent
+    participant Product as Product Info<br/>Agent
+    participant RAG as RAG<br/>Service
+    participant Qdrant as Qdrant<br/>Vector DB
+    participant Mock as Mock<br/>Backend
+
+    User->>API: POST /chat {message}
+    API->>Orch: Route message
+    
+    Note over Orch,LLM: Intent Classification
+    Orch->>LLM: Classify intent
+    LLM-->>Orch: Intent + entities
+    
+    alt Order Tracking
+        Orch->>Track: Route to TrackingAgent
+        Track->>Mock: GET /orders/{id}
+        Mock-->>Track: Order data
+        Track-->>Orch: Formatted response
+    else Order Cancellation
+        Orch->>Cancel: Route to CancellationAgent
+        Cancel->>Mock: GET /orders/{id}
+        Mock-->>Cancel: Order data
+        Cancel->>Mock: POST /orders/{id}/cancel
+        Mock-->>Cancel: Cancellation result
+        Cancel-->>Orch: Formatted response
+    else Product Inquiry
+        Orch->>Product: Route to ProductInfoAgent
+        Product->>RAG: Search query
+        RAG->>LLM: Generate embeddings
+        LLM-->>RAG: Vector embeddings
+        RAG->>Qdrant: Semantic search
+        Qdrant-->>RAG: Retrieved docs
+        RAG-->>Product: Reranked results
+        Product->>LLM: Generate answer
+        LLM-->>Product: Final response
+        Product-->>Orch: Formatted response
+    end
+    
+    Orch-->>API: AgentResponse
+    API-->>User: JSON response
+```
+
+### Component Architecture
+
 ```mermaid
 graph TB
-    subgraph "Client Layer"
-        User[👤 User]
+    subgraph "External Services"
+        LLM[🤖 LLM API<br/>OpenAI/Gemini/Claude<br/>Compatible]
+        MockAPI[🎭 Mock Backend<br/>Orders & Products]
     end
 
-    subgraph "API Layer"
-        API[FastAPI Server<br/>:8081]
-        Swagger[Swagger UI<br/>/docs]
+    subgraph "Client"
+        User[👤 User]
+        Browser[🌐 Browser<br/>Swagger UI]
+    end
+
+    subgraph "API Gateway"
+        FastAPI[⚡ FastAPI Server<br/>Port 8081]
     end
 
     subgraph "Agent Layer"
-        Orch[🎯 OrchestrationAgent<br/>Intent Classification]
-        Track[📦 TrackingAgent<br/>Order Status]
-        Cancel[❌ CancellationAgent<br/>Order Cancellation]
-        Product[💡 ProductInfoAgent<br/>Product Q&A]
+        Orch[🎯 Orchestrator<br/>Intent Routing]
+        Track[📦 Tracking<br/>Order Status]
+        Cancel[❌ Cancellation<br/>Order Cancel]
+        Product[💡 Product Info<br/>RAG-based Q&A]
     end
 
     subgraph "Service Layer"
-        LLM[🤖 OpenAI API<br/>gpt-4o-mini]
-        RAG[🔍 RAG Service<br/>Embeddings + Rerank]
-        State[💾 State Manager<br/>Conversation History]
+        LLMService[📡 LLM Service<br/>API Client]
+        RAGService[🔍 RAG Service<br/>Search + Rerank]
+        StateService[💾 State Manager<br/>Session History]
     end
 
     subgraph "Data Layer"
-        Mock[🎭 Mock Backend<br/>Orders & Products]
         Qdrant[📊 Qdrant<br/>Vector Database]
     end
 
-    User -->|HTTP Request| API
-    API --> Swagger
-    API --> Orch
+    User -->|HTTP Request| FastAPI
+    Browser -->|Interactive Docs| FastAPI
+    FastAPI --> Orch
     
-    Orch -->|route| Track
-    Orch -->|route| Cancel
-    Orch -->|route| Product
+    Orch -->|Route| Track
+    Orch -->|Route| Cancel
+    Orch -->|Route| Product
     
-    Orch -.->|classify intent| LLM
-    Track -.->|fetch order| Mock
-    Cancel -.->|cancel order| Mock
+    Orch <-->|Classify Intent| LLMService
+    Track <-->|Fetch Order| MockAPI
+    Cancel <-->|Cancel Order| MockAPI
+    Product -->|Search Docs| RAGService
     
-    Product -->|retrieve docs| RAG
-    RAG -->|embeddings| LLM
-    RAG -->|search| Qdrant
+    RAGService <-->|Embeddings| LLMService
+    RAGService <-->|Vector Search| Qdrant
+    Product <-->|Generate Answer| LLMService
     
-    Orch --> State
-    Track --> State
-    Cancel --> State
-    Product --> State
+    LLMService <-->|API Calls| LLM
+    
+    Orch --> StateService
+    Track --> StateService
+    Cancel --> StateService
+    Product --> StateService
 
     style Orch fill:#4A90E2
     style Track fill:#50C878
     style Cancel fill:#FF6B6B
     style Product fill:#FFD700
-    style LLM fill:#9B59B6
-    style RAG fill:#3498DB
+    style LLMService fill:#9B59B6
+    style RAGService fill:#3498DB
+    style LLM fill:#E74C3C
 ```
 
 ## ✨ Features
@@ -246,10 +307,10 @@ asyncio.run(run_ingestion())
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `LLM_MODEL` | OpenAI model name | `gpt-4o-mini` |
-| `LLM_ENDPOINT` | OpenAI API endpoint | `https://api.openai.com/v1/` |
-| `LLM_API_KEY` | OpenAI API key | **Required** |
-| `LLM_EMBEDDING_MODEL` | Embedding model | `text-embedding-3-small` |
+| `LLM_MODEL` | LLM model name | `gpt-4o-mini` |
+| `LLM_ENDPOINT` | LLM API endpoint (OpenAI-compatible) | `https://api.openai.com/v1/` |
+| `LLM_API_KEY` | LLM API key | **Required** |
+| `LLM_EMBEDDING_MODEL` | Embedding model for RAG | `text-embedding-3-small` |
 | `DATA_API_URL` | Mock backend URL | `http://localhost:8089` |
 | `RAG_VECTOR_DB_URL` | Qdrant URL | `http://localhost:6333/` |
 | `RAG_RUN_INGESTION` | Auto-ingest on startup | `false` |
@@ -348,4 +409,4 @@ curl http://localhost:6333/
 docker-compose restart qdrant
 ```
 
-**Built with** Python • FastAPI • OpenAI • Qdrant • Docker • uv
+**Built with** Python • FastAPI • LLM APIs (OpenAI-compatible) • Qdrant • Docker • uv
