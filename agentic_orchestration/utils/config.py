@@ -30,13 +30,6 @@ class RAGConfig(BaseSettings):
     reranker_model: str = "ms-marco-TinyBERT-L-2-v2"
 
 
-class RedisConfig(BaseSettings):
-    model_config = SettingsConfigDict(
-        env_file=".env", extra="ignore", env_prefix="REDIS_"
-    )
-    url: str = "http://localhost:6379/"
-
-
 class AgentConfig(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env", extra="ignore", env_prefix="AGENT_"
