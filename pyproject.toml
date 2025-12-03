@@ -16,5 +16,8 @@ dev = [
     "ipython>=9.7.0",
 ]
 rag = [
+    "fastembed>=0.7.3",
+    "flashrank>=0.2.10",
     "numpy>=2.3.5",
+    "qdrant-client>=1.16.1",
 ]
