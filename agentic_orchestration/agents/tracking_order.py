@@ -1,5 +1,5 @@
-from agentic_orchestration.agents.base_agent import BaseAgent
-from agentic_orchestration.utils.data_io import data_manager
+from agentic_orchestration.agents.base import BaseAgent
+from agentic_orchestration.utils.api_client import api_client
 from agentic_orchestration.services.data_model import (
     AgentContext,
     AgentResponse,
@@ -21,64 +21,41 @@ class TrackingAgent(BaseAgent):
         order_id = self.get_order_id(message.content, context)
 
         if not order_id:
-            return self._request_order_id()
+            self.log_action("order_id_missing", {"message": message.content})
+            return self.create_order_id_request_response()
 
         if not self.validate_order_id(order_id):
-            return self._invalid_order_id_response(order_id)
+            self.log_action("invalid_order_format", {"order_id": order_id})
+            return self.create_invalid_order_format_response(order_id)
 
         self.log_action("tracking_order", {"order_id": order_id})
 
-        if not data_manager.check_order_exists(order_id):
-            return self._order_not_found_response(order_id)
+        try:
+            order_data = await api_client.get_order(order_id)
+        except Exception as e:
+            self.logger.error(f"Error fetching order {order_id}: {e}")
+            return self.create_error_response(
+                f"I encountered an error while fetching order {order_id}. Please try again later.",
+                confidence=0.0,
+            )
 
-        order_data = await data_manager.get_order_data(order_id)
+        if not order_data:
+            self.log_action("order_not_found", {"order_id": order_id})
+            return self.create_order_not_found_response(order_id)
 
         tool_calls.append(
             ToolCall(
                 tool_name="GetOrderStatus",
                 input_data={"order_id": order_id},
                 result=order_data,
-                success=order_data is not None,
+                success=True,
             )
         )
 
         tracking_info = self._create_tracking_info(order_id, order_data)
-
         return self._format_tracking_response(tracking_info, tool_calls)
 
-    def _request_order_id(self) -> AgentResponse:
-        return AgentResponse(
-            response="I can help you track your order! Please provide your order ID in the format ORD-XXXX (for example, ORD-1234).",
-            agent_name=self.name,
-            tool_calls=[],
-            handover=None,
-            next_agent=None,
-            updated_context=None,
-            confidence=1.0,
-            requires_user_input=True,
-        )
-
-    def _invalid_order_id_response(self, order_id: str) -> AgentResponse:
-        return AgentResponse(
-            response=f"The order ID '{order_id}' doesn't appear to be in the correct format. Order IDs should be in the format ORD-XXXX (for example, ORD-1234). Could you please check and provide the correct order ID?",
-            agent_name=self.name,
-            tool_calls=[],
-            confidence=1.0,
-            requires_user_input=True,
-        )
-
-    def _order_not_found_response(self, order_id: str) -> AgentResponse:
-        return AgentResponse(
-            response=f"The order ID '{order_id}' doesn't exist in our system. Could you please check and provide the correct order ID?",
-            agent_name=self.name,
-            tool_calls=[],
-            confidence=1.0,
-            requires_user_input=True,
-        )
-
     def _create_tracking_info(self, order_id: str, order_data: dict) -> TrackingInfo:
-        """Create structured tracking information"""
-
         return TrackingInfo(
             order_id=order_id,
             status=order_data["status"],
@@ -91,8 +68,6 @@ class TrackingAgent(BaseAgent):
     def _format_tracking_response(
         self, tracking: TrackingInfo, tool_calls: list
     ) -> AgentResponse:
-        """Format tracking information into natural language"""
-
         status_display = tracking.status.replace("_", " ").title()
 
         response_parts = [
@@ -114,16 +89,16 @@ class TrackingAgent(BaseAgent):
 
         response_parts.append("")
 
-        if tracking.status == "processing":
-            response_parts.append(
-                "Your order is currently being processed and will ship soon!"
-            )
-        elif tracking.status == "shipped":
-            response_parts.append("Great news! Your order is on its way!")
-        elif tracking.status == "delivered":
-            response_parts.append("Your order has been delivered!")
-        elif tracking.status == "cancelled":
-            response_parts.append("This order has been cancelled.")
+        status_messages = {
+            "processing": "Your order is currently being processed and will ship soon!",
+            "shipped": "Great news! Your order is on its way!",
+            "delivered": "Your order has been delivered!",
+            "cancelled": "This order has been cancelled.",
+            "returned": "This order has been returned.",
+        }
+
+        if tracking.status in status_messages:
+            response_parts.append(status_messages[tracking.status])
 
         response_text = "\n".join(response_parts)
 

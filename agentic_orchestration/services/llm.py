@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 class LLMService:
     def __init__(self) -> None:
         self.client = AsyncOpenAI(
-            api_key=settings.llm.api_key,
+            api_key=settings.llm.api_key.get_secret_value(),
             base_url=settings.llm.endpoint,
         )
         self.model = settings.llm.model
@@ -38,24 +38,26 @@ class LLMService:
     ) -> BaseModel:
         try:
             schema = response_model.model_json_schema()
+            response_format_model = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": response_model.__name__,
+                    "schema": schema,
+                    "strict": True,
+                },
+            }
+            logger.debug("LLM response format model: %s", response_format_model)
             response = await self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                max_tokens=max_tokens,
+                max_completion_tokens=max_tokens,
                 temperature=temperature,
-                response_format={
-                    "type": "json_schema",
-                    "json_schema": {
-                        "name": response_model.__name__,
-                        "schema": schema,
-                        "strict": True,
-                    },
-                },
+                response_format=response_format_model,
             )
         except Exception:
             self.logger.exception("LLM API call failed")
             raise
-
+        logger.debug("LLM response: %s", response)
         content = response.choices[0].message.content
         if not content:
             self.logger.error("Empty response content from LLM")

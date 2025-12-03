@@ -1,0 +1,274 @@
+[
+    {
+        "id": "spec-prod-1001",
+        "product_id": "PROD-1001",
+        "product_name": "Bluetooth Headphones X200",
+        "content": "The SoundWave X200 are premium over-ear wireless Bluetooth headphones designed for audiophiles and professionals. With active noise cancellation technology, these headphones deliver exceptional sound quality while blocking out ambient noise. The battery life is impressive at 30 hours with ANC off, making them perfect for long flights and extended work sessions. They feature multi-point Bluetooth connectivity, allowing simultaneous connection to two devices. The headphones are comfortable for all-day wear with soft memory foam ear cushions and an adjustable headband. Compatible with voice assistants and featuring intuitive touch controls.",
+        "specifications": {
+            "brand": "SoundWave",
+            "type": "Over-ear wireless headphones",
+            "connectivity": "Bluetooth 5.0 with multi-point",
+            "battery_life": "30 hours (ANC off), 25 hours (ANC on)",
+            "charging": "USB-C fast charging (10min = 3 hours)",
+            "noise_cancellation": "Active (up to 30dB reduction)",
+            "drivers": "40mm dynamic drivers",
+            "frequency_response": "20Hz - 20kHz",
+            "weight": "250g",
+            "colors": [
+                "Black",
+                "Silver"
+            ],
+            "warranty": "24 months"
+        },
+        "use_cases": [
+            "Travel",
+            "Home listening",
+            "Office work",
+            "Commuting",
+            "Airplane travel"
+        ],
+        "price": 89.99,
+        "category": "Audio"
+    },
+    {
+        "id": "spec-prod-1002",
+        "product_id": "PROD-1002",
+        "product_name": "Wireless Mouse M15",
+        "content": "The ClickPro M15 is an ergonomic wireless mouse designed for silent operation and all-day comfort. Featuring adjustable DPI from 800 to 3200, it suits both precision work and general navigation. The silent click technology makes it perfect for quiet office environments and late-night work sessions. The ergonomic shape reduces wrist strain during extended use. Works seamlessly with Windows, macOS, and Linux without requiring additional drivers. Battery life of up to 18 months on a single AA battery.",
+        "specifications": {
+            "brand": "ClickPro",
+            "type": "Wireless ergonomic mouse",
+            "connectivity": "2.4GHz wireless (USB receiver)",
+            "dpi_range": "800-3200 (adjustable)",
+            "buttons": "6 (including scroll wheel)",
+            "battery": "1x AA (up to 18 months)",
+            "dimensions": "115 x 68 x 40mm",
+            "weight": "85g (without battery)",
+            "color": "Grey",
+            "warranty": "12 months",
+            "compatibility": [
+                "Windows",
+                "macOS",
+                "Linux"
+            ]
+        },
+        "use_cases": [
+            "Office work",
+            "General use",
+            "Quiet environments",
+            "Travel"
+        ],
+        "price": 24.99,
+        "category": "Accessories"
+    },
+    {
+        "id": "spec-prod-1003",
+        "product_id": "PROD-1003",
+        "product_name": "Noise Cancelling Earbuds S10",
+        "content": "QuietBeat S10 are true wireless earbuds with active noise cancellation and IPX4 water resistance. Perfect for active lifestyles, these earbuds provide 6 hours of playback on a single charge, extended to 24 hours with the charging case. The ergonomic design ensures a secure fit during workouts and sports. Each earbud can be used independently for calls or music. Superior call quality with dual-microphone setup and environmental noise reduction. Touch controls for music and calls. Quick pairing with Bluetooth 5.2.",
+        "specifications": {
+            "brand": "QuietBeat",
+            "type": "True wireless earbuds",
+            "connectivity": "Bluetooth 5.2",
+            "battery_life": "6 hours (earbuds), 24 hours (with case)",
+            "charging": "USB-C case, wireless charging compatible",
+            "noise_cancellation": "Active (ANC)",
+            "water_resistance": "IPX4 (splash and sweat resistant)",
+            "drivers": "10mm graphene drivers",
+            "microphones": "Dual mic per earbud (cVc 8.0 noise reduction)",
+            "weight": "5g per earbud",
+            "color": "White",
+            "warranty": "24 months"
+        },
+        "use_cases": [
+            "Workouts",
+            "Running",
+            "Commuting",
+            "Calls",
+            "Sports",
+            "Travel"
+        ],
+        "price": 129.99,
+        "category": "Audio"
+    },
+    {
+        "id": "spec-prod-1004",
+        "product_id": "PROD-1004",
+        "product_name": "Smartphone Stand Flex",
+        "content": "DeskMate Flex is an adjustable aluminum smartphone stand designed for desks and tables. The stand is foldable for easy portability and features adjustable height and angle for optimal viewing. The non-slip silicone base keeps the stand stable, while silicone pads protect your phone from scratches. Compatible with all smartphones and small tablets up to 7 inches. Perfect for video calls, watching content, or following recipes.",
+        "specifications": {
+            "brand": "DeskMate",
+            "type": "Adjustable smartphone stand",
+            "material": "Aluminum alloy with silicone pads",
+            "adjustability": "Height and angle adjustable",
+            "compatibility": "Smartphones and tablets up to 7 inches",
+            "foldable": true,
+            "weight": "180g",
+            "dimensions": "120 x 85 x 15mm (folded)",
+            "color": "Silver",
+            "warranty": "12 months"
+        },
+        "use_cases": [
+            "Video calls",
+            "Desk work",
+            "Watching videos",
+            "Following recipes",
+            "Reading"
+        ],
+        "price": 14.99,
+        "category": "Accessories"
+    },
+    {
+        "id": "spec-prod-1005",
+        "product_id": "PROD-1005",
+        "product_name": "Mechanical Keyboard K90",
+        "content": "KeyForge K90 is a full-size mechanical keyboard with German (DE) layout and customizable RGB backlighting. Featuring brown mechanical switches, it offers the perfect balance between typing feel and quieter operation. Each key is rated for 50 million keystrokes. The keyboard includes dedicated media controls, programmable keys, and on-board memory for custom profiles. USB-C detachable cable for easy portability. Aluminum top plate provides durability and premium feel. Compatible with KeyForge software for advanced customization.",
+        "specifications": {
+            "brand": "KeyForge",
+            "type": "Full-size mechanical keyboard",
+            "switches": "Brown mechanical (tactile, 45g actuation)",
+            "layout": "German (DE) 105-key",
+            "backlighting": "Per-key RGB customizable",
+            "keycaps": "Double-shot PBT",
+            "connection": "Detachable USB-C to USB-A cable",
+            "polling_rate": "1000Hz",
+            "n_key_rollover": true,
+            "programmable_keys": "All keys programmable",
+            "onboard_memory": "3 profiles",
+            "dimensions": "440 x 135 x 35mm",
+            "weight": "1.1kg",
+            "color": "Black",
+            "warranty": "24 months"
+        },
+        "use_cases": [
+            "Programming",
+            "Gaming",
+            "Typing",
+            "Office work",
+            "Content creation"
+        ],
+        "price": 139.99,
+        "category": "Peripherals"
+    },
+    {
+        "id": "spec-prod-1006",
+        "product_id": "PROD-1006",
+        "product_name": "4K Monitor 27\" Vision27",
+        "content": "VisionTech Vision27 is a 27-inch 4K IPS monitor designed for professionals and content creators. With 99% sRGB color gamut coverage and factory calibration, it delivers accurate colors for photo and video editing. The IPS panel provides 178-degree viewing angles and excellent color consistency. USB-C connectivity enables single-cable docking with up to 65W power delivery for laptops. Built-in USB hub with 2 USB 3.0 ports and ethernet. VESA mountable with ergonomic stand offering height, tilt, and swivel adjustments.",
+        "specifications": {
+            "brand": "VisionTech",
+            "type": "Professional 4K monitor",
+            "screen_size": "27 inches",
+            "resolution": "3840 x 2160 (4K UHD)",
+            "panel_type": "IPS",
+            "refresh_rate": "60Hz",
+            "response_time": "5ms (GTG)",
+            "color_gamut": "99% sRGB, 85% DCI-P3",
+            "brightness": "350 cd/m²",
+            "contrast_ratio": "1000:1",
+            "hdr": "HDR10 support",
+            "ports": [
+                "HDMI 2.0",
+                "DisplayPort 1.4",
+                "USB-C (DisplayPort alt mode + 65W PD)"
+            ],
+            "usb_hub": "2x USB 3.0, 1x Ethernet (1Gbps)",
+            "vesa": "100x100mm",
+            "stand_adjustments": [
+                "Height",
+                "Tilt",
+                "Swivel",
+                "Pivot"
+            ],
+            "warranty": "36 months"
+        },
+        "use_cases": [
+            "Photo editing",
+            "Video editing",
+            "Graphic design",
+            "CAD",
+            "Programming",
+            "Content creation"
+        ],
+        "price": 329.99,
+        "category": "Displays"
+    },
+    {
+        "id": "spec-prod-1007",
+        "product_id": "PROD-1007",
+        "product_name": "USB-C Charger 60W",
+        "content": "ChargeMax 60W is a compact USB-C wall charger with USB Power Delivery (USB-PD) support. Automatically adjusts power output to match device requirements up to 60W. Features intelligent temperature control and multiple safety protections (over-current, over-voltage, short-circuit). Foldable plug design for easy portability. Compatible with most USB-C laptops, tablets, and smartphones. GaN (Gallium Nitride) technology enables smaller size with better efficiency.",
+        "specifications": {
+            "brand": "ChargeMax",
+            "type": "USB-C wall charger",
+            "power_output": "60W max",
+            "technology": "GaN (Gallium Nitride)",
+            "protocol": "USB Power Delivery 3.0",
+            "voltage_range": "5V/3A, 9V/3A, 12V/3A, 15V/3A, 20V/3A",
+            "ports": "1x USB-C",
+            "safety": [
+                "Over-current protection",
+                "Over-voltage protection",
+                "Short-circuit protection",
+                "Temperature control"
+            ],
+            "plug_type": "EU (Type C), foldable",
+            "dimensions": "55 x 55 x 30mm",
+            "weight": "110g",
+            "color": "White",
+            "warranty": "18 months",
+            "certifications": [
+                "CE",
+                "TÜV",
+                "USB-IF"
+            ]
+        },
+        "use_cases": [
+            "Laptop charging",
+            "Tablet charging",
+            "Smartphone charging",
+            "Travel charging"
+        ],
+        "price": 29.99,
+        "category": "Accessories"
+    },
+    {
+        "id": "spec-prod-1008",
+        "product_id": "PROD-1008",
+        "product_name": "Laptop Backpack UrbanPro",
+        "content": "UrbanCarry UrbanPro is a water-resistant laptop backpack designed for professionals and students. Features a dedicated padded compartment for laptops up to 15.6 inches. Anti-theft back pocket for valuables. Multiple organizational compartments for accessories, documents, and personal items. Ergonomic shoulder straps with breathable mesh padding. USB charging port (power bank not included) for convenient device charging on the go. Luggage strap for easy attachment to suitcases.",
+        "specifications": {
+            "brand": "UrbanCarry",
+            "type": "Laptop backpack",
+            "laptop_compartment": "Fits up to 15.6 inches",
+            "material": "Water-resistant polyester (600D)",
+            "capacity": "25 liters",
+            "compartments": [
+                "Main compartment",
+                "Laptop section",
+                "Front organizer",
+                "Anti-theft back pocket"
+            ],
+            "features": [
+                "USB charging port",
+                "Luggage strap",
+                "Hidden pocket",
+                "Water bottle holder"
+            ],
+            "straps": "Ergonomic with breathable mesh",
+            "dimensions": "45 x 30 x 15cm",
+            "weight": "680g",
+            "color": "Dark Blue",
+            "warranty": "12 months"
+        },
+        "use_cases": [
+            "Daily commute",
+            "Travel",
+            "School",
+            "Work",
+            "Gym"
+        ],
+        "price": 59.99,
+        "category": "Bags"
+    }
+]

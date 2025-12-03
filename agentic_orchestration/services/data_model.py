@@ -10,6 +10,7 @@ class AgentMessage(BaseModel):
     timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat())
 
     model_config = ConfigDict(
+        extra="forbid",
         json_schema_extra={
             "example": {
                 "content": "I want to cancel my order ORD-1234",
@@ -17,7 +18,7 @@ class AgentMessage(BaseModel):
                 "metadata": None,
                 "timestamp": "2025-12-02T10:30:00.000Z",
             }
-        }
+        },
     )
 
 
@@ -29,6 +30,7 @@ class AgentContext(BaseModel):
     metadata: Dict[str, Any] | None = None
 
     model_config = ConfigDict(
+        extra="forbid",
         json_schema_extra={
             "example": {
                 "session_id": "abc123",
@@ -37,7 +39,7 @@ class AgentContext(BaseModel):
                 "current_intent": "cancel_order",
                 "metadata": {},
             }
-        }
+        },
     )
 
 
@@ -50,6 +52,7 @@ class ToolCall(BaseModel):
     timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat())
 
     model_config = ConfigDict(
+        extra="forbid",
         json_schema_extra={
             "example": {
                 "tool_name": "CancelOrder",
@@ -59,7 +62,7 @@ class ToolCall(BaseModel):
                 "error": None,
                 "timestamp": "2025-12-02T10:30:00.000Z",
             }
-        }
+        },
     )
 
 
@@ -85,6 +88,7 @@ class AgentResponse(BaseModel):
     )
 
     model_config = ConfigDict(
+        extra="forbid",
         json_schema_extra={
             "example": {
                 "response": "I've successfully cancelled order ORD-1234.",
@@ -94,8 +98,15 @@ class AgentResponse(BaseModel):
                 "confidence": 1.0,
                 "requires_user_input": False,
             }
-        }
+        },
     )
+
+
+class Entities(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    order_id: str | None = Field(description="Order ID if present")
+    product_name: str | None = Field(description="Product name if present")
+    product_id: str | None = Field(description="Product ID if present")
 
 
 class IntentClassification(BaseModel):
@@ -103,18 +114,17 @@ class IntentClassification(BaseModel):
     specialist_agent: Literal[
         "CancellationAgent", "TrackingAgent", "ProductInfoAgent", "OrchestratorAgent"
     ]
-    entities: Dict[str, str | None] = Field(
-        description="Extracted entities from the message like order_id, product_name, product_id"
-    )
+    entities: Entities
     reasoning: str = Field(description="Reasoning for the classification")
     confidence: float = Field(
         description="Confidence of the classification", ge=0.0, le=1.0
     )
     context_resolution: Dict[str, str] | None = Field(
-        None, description="Resolved references like 'that order' -> 'ORD-1234'"
+        description="Resolved references like 'that order' -> 'ORD-1234'"
     )
 
     model_config = ConfigDict(
+        extra="forbid",
         json_schema_extra={
             "description": "Intent classification with entity extraction",
             "examples": [
@@ -131,11 +141,13 @@ class IntentClassification(BaseModel):
                     "context_resolution": None,
                 }
             ],
-        }
+        },
     )
 
 
 class OrderValidationResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     is_valid: bool
     order_id: str | None
     order_exists: bool | None
@@ -144,12 +156,16 @@ class OrderValidationResult(BaseModel):
 
 
 class CancellationEligibility(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     eligible: bool
     reason: str
     order_status: str | None
 
 
 class CancellationResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     success: bool
     order_id: str
     previous_status: str
@@ -160,6 +176,8 @@ class CancellationResult(BaseModel):
 
 
 class TrackingInfo(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     order_id: str
     status: str
     last_updated: str
@@ -169,6 +187,8 @@ class TrackingInfo(BaseModel):
 
 
 class ProductQueryResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     answer: str
     sources: List[Dict[str, Any]] = Field(
         default_factory=list, description="Sources of the answer"
@@ -177,3 +197,4 @@ class ProductQueryResult(BaseModel):
         default_factory=list, description="Product IDs referenced in the answer"
     )
     confidence: float = Field(ge=0.0, le=1.0, description="Confidence of the answer")
+

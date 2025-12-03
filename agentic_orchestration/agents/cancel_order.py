@@ -1,18 +1,19 @@
 from openai._compat import model_dump
-from agentic_orchestration.agents.base_agent import BaseAgent
-from agentic_orchestration.utils.data_io import data_manager
+from agentic_orchestration.agents.base import BaseAgent
+from agentic_orchestration.utils.api_client import api_client
 from agentic_orchestration.services.data_model import (
     AgentContext,
     AgentResponse,
     AgentMessage,
     ToolCall,
     OrderValidationResult,
-    CancellationEligibility,
     CancellationResult,
 )
 
 
 class CancellationAgent(BaseAgent):
+    """Agent for handling order cancellations."""
+
     def __init__(self):
         super().__init__("CancellationAgent")
 
@@ -20,13 +21,31 @@ class CancellationAgent(BaseAgent):
         self, message: AgentMessage, context: AgentContext
     ) -> AgentResponse:
         tool_calls = []
-        validation = self._validate_order_id_structured(message.content, context)
-        if not validation.is_valid or not validation.order_exists:
-            return self._create_validation_error_response(validation)
-        order_id = validation.order_id
+
+        order_id = self.get_order_id(message.content, context)
+
+        if not order_id:
+            self.log_action("order_id_missing", {"message": message.content})
+            return self.create_order_id_request_response()
+
+        if not self.validate_order_id(order_id):
+            self.log_action("invalid_order_format", {"order_id": order_id})
+            return self.create_invalid_order_format_response(order_id)
+
         self.log_action("order_id_validated", {"order_id": order_id})
 
-        order_data = await data_manager.get_order_data(order_id)
+        try:
+            order_data = await api_client.get_order(order_id)
+        except Exception as e:
+            self.logger.error(f"Error fetching order {order_id}: {e}")
+            return self.create_error_response(
+                f"I encountered an error while fetching order {order_id}. Please try again later.",
+                confidence=0.0,
+            )
+
+        if not order_data:
+            self.log_action("order_not_found", {"order_id": order_id})
+            return self.create_order_not_found_response(order_id)
 
         get_order_result = OrderValidationResult(
             is_valid=True,
@@ -39,10 +58,10 @@ class CancellationAgent(BaseAgent):
         tool_calls.append(
             ToolCall(
                 tool_name="get_order_data",
-                tool_input={"order_id": order_id},
+                input_data={"order_id": order_id},
                 result=model_dump(get_order_result),
                 success=True,
-                error_message=None,
+                error=None,
             )
         )
 
@@ -51,147 +70,61 @@ class CancellationAgent(BaseAgent):
             {"order_id": order_id, "order_status": order_data["status"]},
         )
 
-        cancellation_eligibility = self._validate_order_cancellability(order_id)
-
-        if cancellation_eligibility.eligible:
-            self.log_action(
-                "order_eligible_for_cancellation",
-                {"order_id": order_id, "order_status": order_data["status"]},
-            )
-
-            cancellation_result = await self._cancel_order(order_id, order_data)
-
-            tool_calls.append(
-                ToolCall(
-                    tool_name="cancel_order",
-                    tool_input={"order_id": order_id},
-                    result=model_dump(cancellation_result),
-                    success=True,
-                    error_message=None,
-                )
-            )
-
-            self.log_action(
-                "order_cancelled",
-                {"order_id": order_id, "order_status": order_data["status"]},
-            )
-
-            return AgentResponse(
-                response=cancellation_result.message,
-                agent_name=self.agent_name,
-                tool_calls=tool_calls,
-                handover=None,
-                next_agent=None,
-                updated_context=None,
-                confidence=1.0,
-                requires_user_input=False,
-            )
-        else:
-            self.log_action(
-                "order_not_eligible_for_cancellation",
-                {"order_id": order_id, "order_status": order_data["status"]},
-            )
-
-            return AgentResponse(
-                response=cancellation_eligibility.reason,
-                agent_name=self.agent_name,
-                tool_calls=tool_calls,
-                handover=None,
-                next_agent=None,
-                updated_context=None,
-                confidence=1.0,
+        try:
+            cancel_response = await api_client.cancel_order(order_id)
+        except Exception as e:
+            self.logger.error(f"Error cancelling order {order_id}: {e}")
+            return self.create_error_response(
+                f"I encountered an error while trying to cancel order {order_id}. Please try again later.",
+                confidence=0.0,
                 requires_user_input=False,
             )
 
-    def _validate_order_id_structured(
-        self, message_content: str, context: AgentContext
-    ) -> OrderValidationResult:
-        order_id = self.get_order_id(message_content, context)
+        success = cancel_response["status"] == "cancelled"
 
-        if not order_id:
-            return OrderValidationResult(
-                is_valid=False,
-                order_id=None,
-                order_exists=None,
-                error_message="I'd be happy to help cancel your order. Could you please provide your order ID? It should be in the format ORD-XXXX (for example, ORD-1234).",
-            )
-
-        if not self.validate_order_id(order_id):
-            return OrderValidationResult(
-                is_valid=False,
-                order_id=order_id,
-                order_exists=False,
-                error_message=f"The order ID '{order_id}' doesn't seem to be in the correct format. Order IDs should be in the format ORD-XXXX (for example, ORD-1234). Could you please check and provide the correct order ID?",
-            )
-
-        if not data_manager.check_order_exists(order_id):
-            return OrderValidationResult(
-                is_valid=False,
-                order_id=order_id,
-                order_exists=False,
-                error_message=f"The order ID '{order_id}' doesn't exist in our system. Could you please check and provide the correct order ID?",
-            )
-
-        return OrderValidationResult(
-            is_valid=True,
+        cancellation_result = CancellationResult(
+            success=success,
             order_id=order_id,
-            order_exists=True,
-            error_message=None,
-            order_data=data_manager.get_order_data(order_id),
+            previous_status=order_data["status"],
+            new_status="cancelled" if success else order_data["status"],
+            message=cancel_response["message"],
+            refund_amount=order_data["amount"] if cancel_response["refunded"] else None,
+            refund_currency=order_data["currency"]
+            if cancel_response["refunded"]
+            else None,
         )
 
-    def _validate_order_cancellability(self, order_id: str) -> CancellationEligibility:
-        is_eligible, reason = data_manager.is_order_cancellable(order_id)
+        tool_calls.append(
+            ToolCall(
+                tool_name="cancel_order",
+                input_data={"order_id": order_id},
+                result=model_dump(cancellation_result),
+                success=success,
+                error=None if success else cancel_response["message"],
+            )
+        )
 
-        if not is_eligible:
-            return CancellationEligibility(
-                eligible=False,
-                reason=reason,
-                order_status=data_manager.get_order_data(order_id)["status"],
+        if success:
+            self.log_action(
+                "order_cancelled_successfully",
+                {
+                    "order_id": order_id,
+                    "refund_amount": cancellation_result.refund_amount,
+                },
             )
         else:
-            return CancellationEligibility(
-                eligible=True,
-                reason=reason,
-                order_status=data_manager.get_order_data(order_id)["status"],
+            self.log_action(
+                "order_cancellation_failed",
+                {"order_id": order_id, "reason": cancel_response["message"]},
             )
 
-    async def _cancel_order(
-        self, order_id: str, order_data: dict
-    ) -> CancellationResult:
-        try:
-            await data_manager.cancel_order(order_id)
-            return CancellationResult(
-                success=True,
-                order_id=order_id,
-                previous_status=order_data["status"],
-                new_status="cancelled",
-                refund_amount=order_data["amount"],
-                refund_currency=order_data["currency"],
-                message=f"Order {order_id} has been successfully cancelled",
-            )
-        except Exception as e:
-            self.logger.error("Error cancelling order  %s: %s", order_id, str(e))
-            return CancellationResult(
-                success=False,
-                order_id=order_id,
-                previous_status=order_data["status"],
-                new_status=order_data["status"],
-                refund_amount=None,
-                refund_currency=None,
-                message=f"Failed to cancel order {order_id}: {str(e)}",
-            )
-
-    def _create_validation_error_response(
-        self, validation: OrderValidationResult
-    ) -> AgentResponse:
         return AgentResponse(
-            response=validation.error_message,
-            agent_name=self.agent_name,
-            tool_calls=[],
+            response=cancellation_result.message,
+            agent_name=self.name,
+            tool_calls=tool_calls,
             handover=None,
             next_agent=None,
             updated_context=None,
-            confidence=0.0,
-            requires_user_input=True,
+            confidence=1.0,
+            requires_user_input=False,
         )

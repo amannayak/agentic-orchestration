@@ -1,0 +1,101 @@
+[
+    {
+        "id": "guide-001",
+        "title": "Setting Up Your Bluetooth Headphones X200",
+        "category": "setup_guides",
+        "product_ids": [
+            "PROD-1001"
+        ],
+        "content": "Quick Start Guide for X200 Bluetooth Headphones:\n\n1. CHARGING: Before first use, charge the headphones for at least 2 hours using the included USB-C cable. The LED indicator will turn green when fully charged.\n\n2. PAIRING: \n   - Power on the headphones by holding the power button for 3 seconds\n   - The LED will flash blue, indicating pairing mode\n   - On your device, go to Bluetooth settings and select 'SoundWave X200'\n   - Once connected, you'll hear a confirmation tone\n\n3. MULTI-POINT PAIRING:\n   - Connect to first device as described above\n   - Turn off the headphones\n   - Hold power button + volume up for 5 seconds to enter second pairing mode\n   - Connect from your second device\n   \n4. CONTROLS:\n   - Play/Pause: Single press on right ear cup\n   - Next Track: Double press on right ear cup\n   - Previous Track: Triple press on right ear cup\n   - Volume: +/- buttons on right ear cup\n   - ANC Toggle: Press ANC button on left ear cup\n   - Voice Assistant: Hold center button for 2 seconds\n\n5. BATTERY LIFE:\n   - Up to 30 hours with ANC off\n   - Up to 25 hours with ANC on\n   - Fast charging: 10 minutes = 3 hours playback\n\n6. CARE TIPS:\n   - Store in the provided case when not in use\n   - Clean ear cushions with slightly damp cloth\n   - Avoid extreme temperatures\n   - Update firmware through our mobile app for best performance",
+        "keywords": [
+            "setup",
+            "guide",
+            "headphones",
+            "bluetooth",
+            "pairing",
+            "x200",
+            "how to use"
+        ],
+        "last_updated": "2025-11-15"
+    },
+    {
+        "id": "guide-002",
+        "title": "Optimizing Your Mechanical Keyboard K90",
+        "category": "setup_guides",
+        "product_ids": [
+            "PROD-1005"
+        ],
+        "content": "Getting the Most from Your K90 Mechanical Keyboard:\n\n1. UNBOXING:\n   - Connect via USB cable (detachable USB-C to USB-A)\n   - No drivers needed - plug and play\n   - For advanced features, download KeyForge software from our website\n\n2. SWITCH TYPE (Brown):\n   - Tactile bump feedback without loud clicking\n   - 45g actuation force\n   - 2mm actuation point\n   - Ideal for both typing and gaming\n\n3. RGB CUSTOMIZATION:\n   - Press Fn + F9 to cycle through preset lighting effects\n   - Use KeyForge software for custom per-key RGB\n   - Brightness: Fn + Up/Down arrow keys\n   - Speed: Fn + Left/Right arrow keys\n\n4. PROGRAMMABLE KEYS:\n   - All keys are programmable via software\n   - Create macros for repetitive tasks\n   - Switch between 3 profiles with Fn + 1/2/3\n   - On-board memory stores profiles\n\n5. MAINTENANCE:\n   - Remove keycaps using included puller for deep cleaning\n   - Use compressed air monthly to remove debris\n   - Clean keycaps with mild soap and water\n   - Lubricate stabilizers every 6 months for smooth large keys\n\n6. GERMAN LAYOUT SPECIFICS:\n   - Ü, Ö, Ä keys in standard positions\n   - Euro symbol: Alt Gr + E\n   - Sharp S (ß) on dedicated key\n\n7. TROUBLESHOOTING:\n   - Keys not responding: Try different USB port\n   - RGB not working: Check Fn lock isn't enabled\n   - Chattering keys: Update firmware\n   - Uneven lighting: Reset to factory settings (Fn + Esc for 5 sec)",
+        "keywords": [
+            "keyboard",
+            "mechanical",
+            "k90",
+            "rgb",
+            "setup",
+            "guide",
+            "switches"
+        ],
+        "last_updated": "2025-10-20"
+    },
+    {
+        "id": "guide-003",
+        "title": "Monitor Calibration Guide for Vision27",
+        "category": "setup_guides",
+        "product_ids": [
+            "PROD-1006"
+        ],
+        "content": "Professional Calibration Guide for Vision27 4K Monitor:\n\n1. INITIAL SETUP:\n   - Connect via DisplayPort for full 4K@60Hz (HDMI limited to 4K@30Hz on most devices)\n   - USB-C connection supports DisplayPort alt mode + 65W charging\n   - Position monitor at arm's length, top of screen at eye level\n\n2. OPTIMAL SETTINGS FOR PHOTO EDITING:\n   - Color Mode: sRGB (99% coverage guaranteed)\n   - Brightness: 120 cd/m² (adjust via OSD)\n   - Contrast: 1000:1 (native, don't change)\n   - Color Temperature: 6500K (D65 standard)\n   - Gamma: 2.2\n   \n3. OPTIMAL SETTINGS FOR VIDEO EDITING:\n   - Color Mode: Rec.709\n   - Enable 10-bit color via graphics card settings\n   - Use DisplayPort 1.4 cable for full bandwidth\n\n4. CALIBRATION PROCESS:\n   - Let monitor warm up for 30 minutes before calibrating\n   - Use hardware colorimeter (recommended: X-Rite i1Display Pro)\n   - Calibrate monthly for color-critical work\n   - Target: 6500K, 120 cd/m², Gamma 2.2\n\n5. USB-C HUB FEATURES:\n   - Connect laptop with single cable for video + power + USB\n   - 2x USB 3.0 ports on monitor for peripherals\n   - Ethernet port for wired connection (1Gbps)\n   - Max 65W power delivery to laptop\n\n6. ERGONOMICS:\n   - Adjust height: Top of screen = eye level\n   - Tilt: 10-20 degrees back\n   - Distance: 50-70cm from eyes\n   - Enable blue light filter for evening use\n   - Take breaks: 20-20-20 rule (every 20 min, look 20 feet away for 20 sec)\n\n7. TROUBLESHOOTING:\n   - No signal: Check input source via OSD\n   - Blurry text: Ensure 100% scaling in Windows, native 3840x2160 resolution\n   - USB-C not charging: Check laptop supports USB-PD, use included cable\n   - Color banding: Enable 10-bit color, use high-quality cables",
+        "keywords": [
+            "monitor",
+            "calibration",
+            "4k",
+            "vision27",
+            "setup",
+            "color",
+            "display"
+        ],
+        "last_updated": "2025-09-10"
+    },
+    {
+        "id": "guide-004",
+        "title": "Battery Care for Wireless Devices",
+        "category": "maintenance",
+        "product_ids": [
+            "PROD-1001",
+            "PROD-1003",
+            "PROD-1002"
+        ],
+        "content": "Maximizing Battery Life and Longevity:\n\n1. LITHIUM-ION BATTERY BASICS:\n   - Our wireless products use Li-ion batteries\n   - Capacity degrades naturally over time (typically 80% after 500 cycles)\n   - Heat is the biggest enemy of battery health\n\n2. CHARGING BEST PRACTICES:\n   - First charge: Full 0-100% cycle\n   - Regular use: Charge when below 20%, unplug at 80-90% for longevity\n   - Avoid leaving plugged in at 100% for extended periods\n   - Use original charger or certified alternatives\n   - Charge at room temperature (15-25°C)\n\n3. STORAGE:\n   - Long-term storage (>1 month): Charge to 50%\n   - Store in cool, dry place\n   - Charge every 3 months during storage to prevent deep discharge\n\n4. BATTERY SAVING TIPS (HEADPHONES/EARBUDS):\n   - Turn off ANC when not needed (+20% battery life)\n   - Lower volume (high volume drains faster)\n   - Disable multi-point pairing if using single device\n   - Update firmware for optimizations\n   - Turn off completely when not in use (standby still drains)\n\n5. BATTERY SAVING TIPS (WIRELESS MOUSE):\n   - Enable auto-sleep mode (sleep after 5 min idle)\n   - Lower DPI reduces power consumption slightly\n   - Turn off when not in use\n   - Use quality alkaline or rechargeable batteries\n\n6. SIGNS OF BATTERY DEGRADATION:\n   - Significantly shorter runtime than specification\n   - Device heating during charge\n   - Swelling (DISCONTINUE USE IMMEDIATELY)\n   - Rapid discharge even after full charge\n\n7. WARRANTY:\n   - Battery covered under warranty if drops below 80% capacity within warranty period\n   - Normal degradation after warranty not covered\n   - Professional battery replacement available for headphones after warranty",
+        "keywords": [
+            "battery",
+            "charging",
+            "care",
+            "wireless",
+            "maintenance",
+            "life"
+        ],
+        "last_updated": "2025-11-01"
+    },
+    {
+        "id": "guide-005",
+        "title": "Choosing the Right Product for Your Needs",
+        "category": "buying_guides",
+        "product_ids": [
+            "PROD-1001",
+            "PROD-1002",
+            "PROD-1003",
+            "PROD-1005",
+            "PROD-1006"
+        ],
+        "content": "Product Selection Guide:\n\n━━━ AUDIO PRODUCTS ━━━\n\nOVER-EAR HEADPHONES (X200):\nBest for:\n- Home/office use\n- Long listening sessions\n- Travel (airplane noise cancellation)\n- Superior sound quality priority\n- Comfort over portability\n\nConsiderations:\n- Less portable than earbuds\n- May cause heat/sweating in warm weather\n- Not ideal for workouts\n\nTRUE WIRELESS EARBUDS (S10):\nBest for:\n- Portability and active lifestyle\n- Workouts and sports (IPX4 rated)\n- Commuting and on-the-go\n- Minimal bulk\n\nConsiderations:\n- Shorter battery life per charge (but case extends it)\n- Can't share audio with others\n- May not fit all ear shapes perfectly\n\n━━━ KEYBOARDS ━━━\n\nMECHANICAL KEYBOARD (K90):\nBest for:\n- Heavy typing (programmers, writers)\n- Gaming enthusiasts\n- Those who enjoy tactile feedback\n- Customization lovers\n\nConsiderations:\n- Louder than membrane keyboards\n- Higher initial cost\n- Heavier and less portable\n- Learning curve for switch types\n\n━━━ MICE ━━━\n\nWIRELESS MOUSE (M15):\nBest for:\n- General office work\n- Desktop setups\n- Quiet environments (silent clicks)\n- Travel workers\n\nConsiderations:\n- Battery replacement needed\n- Slight lag vs wired (negligible for office use)\n- Not for competitive gaming\n\n━━━ MONITORS ━━━\n\n4K MONITOR (Vision27):\nBest for:\n- Content creators (photo/video editing)\n- Professional work\n- Multi-monitor setups (excellent viewing angles)\n- Laptop docking station needs (USB-C)\n\nConsiderations:\n- 60Hz not ideal for competitive gaming\n- Requires powerful GPU for 4K gaming\n- Text scaling needed on Windows\n\n━━━ BUNDLES ━━━\n\nHome Office Setup:\n- Vision27 Monitor + K90 Keyboard + M15 Mouse + X200 Headphones\n- Save 15% with bundle code: HOMEOFFICE\n\nMobile Professional:\n- S10 Earbuds + 60W USB-C Charger + UrbanPro Backpack\n- Save 10% with bundle code: MOBILE\n\nGamer Starter:\n- K90 Keyboard + M15 Mouse (upgrade to gaming mouse when available)\n- Save 12% with bundle code: GAMESTART",
+        "keywords": [
+            "buying guide",
+            "comparison",
+            "choose",
+            "which product",
+            "best for",
+            "recommendation"
+        ],
+        "last_updated": "2025-11-20"
+    }
+]

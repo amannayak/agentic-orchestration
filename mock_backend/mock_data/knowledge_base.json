@@ -1,0 +1,310 @@
+[
+    {
+        "id": "faq-001",
+        "category": "shipping",
+        "question": "How long does shipping take?",
+        "answer": "Standard shipping typically takes 3-5 business days within Germany. Express shipping is available for next-day delivery in major cities. International shipping to EU countries takes 5-10 business days.",
+        "keywords": [
+            "shipping",
+            "delivery",
+            "time",
+            "how long",
+            "when"
+        ],
+        "related_products": []
+    },
+    {
+        "id": "faq-002",
+        "category": "returns",
+        "question": "What is your return policy?",
+        "answer": "We offer a 30-day return window for most products. Items must be in original condition with all accessories. Some products like earbuds have a 14-day return window with a restocking fee once the hygiene seal is broken. Refunds are processed within 5-7 business days of receiving the returned item.",
+        "keywords": [
+            "return",
+            "refund",
+            "policy",
+            "exchange",
+            "money back"
+        ],
+        "related_products": []
+    },
+    {
+        "id": "faq-003",
+        "category": "payment",
+        "question": "What payment methods do you accept?",
+        "answer": "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, SEPA direct debit, and Klarna for installment payments. All transactions are secured with SSL encryption.",
+        "keywords": [
+            "payment",
+            "credit card",
+            "paypal",
+            "pay",
+            "billing"
+        ],
+        "related_products": []
+    },
+    {
+        "id": "faq-004",
+        "category": "warranty",
+        "question": "Do your products come with a warranty?",
+        "answer": "Yes, all our products come with a manufacturer's warranty. The warranty period varies by product: most electronics have 24 months, accessories typically 12 months, and premium items like monitors may have up to 36 months. The warranty covers manufacturing defects but not accidental damage.",
+        "keywords": [
+            "warranty",
+            "guarantee",
+            "coverage",
+            "defect",
+            "broken"
+        ],
+        "related_products": []
+    },
+    {
+        "id": "faq-005",
+        "category": "product",
+        "question": "Can I use Bluetooth headphones with multiple devices?",
+        "answer": "Yes, our Bluetooth headphones support multi-point connectivity, allowing you to connect to two devices simultaneously. For example, you can be connected to both your laptop and smartphone, and seamlessly switch between them. The X200 model specifically supports this feature.",
+        "keywords": [
+            "bluetooth",
+            "multi-device",
+            "pairing",
+            "connect",
+            "multiple"
+        ],
+        "related_products": [
+            "PROD-1001",
+            "PROD-1003"
+        ]
+    },
+    {
+        "id": "faq-006",
+        "category": "product",
+        "question": "Are your headphones good for noise cancellation?",
+        "answer": "Our premium headphones like the X200 and S10 earbuds feature active noise cancellation (ANC) technology. This uses microphones to detect external sounds and generates inverse sound waves to cancel them out. ANC is particularly effective for constant background noise like airplane engines or air conditioning. The X200 offers up to 30dB noise reduction.",
+        "keywords": [
+            "noise cancellation",
+            "anc",
+            "quiet",
+            "sound blocking",
+            "silence"
+        ],
+        "related_products": [
+            "PROD-1001",
+            "PROD-1003"
+        ]
+    },
+    {
+        "id": "faq-007",
+        "category": "product",
+        "question": "What is the difference between mechanical and membrane keyboards?",
+        "answer": "Mechanical keyboards use individual mechanical switches for each key, providing tactile feedback, durability (50-100 million keystrokes), and customization options. Membrane keyboards use a rubber dome under keys, making them quieter and cheaper but less durable. Our K90 keyboard uses brown mechanical switches, which offer a balance between typing feel and quieter operation compared to blue switches.",
+        "keywords": [
+            "keyboard",
+            "mechanical",
+            "switches",
+            "typing",
+            "difference"
+        ],
+        "related_products": [
+            "PROD-1005"
+        ]
+    },
+    {
+        "id": "faq-008",
+        "category": "product",
+        "question": "Do you sell gaming monitors?",
+        "answer": "While we primarily focus on productivity monitors, our Vision27 4K monitor is suitable for casual gaming with its IPS panel and 60Hz refresh rate. For serious gaming, we recommend monitors with 144Hz+ refresh rates, which we plan to add to our lineup soon. The Vision27 is excellent for content creation and office work.",
+        "keywords": [
+            "gaming",
+            "monitor",
+            "display",
+            "screen",
+            "refresh rate"
+        ],
+        "related_products": [
+            "PROD-1006"
+        ]
+    },
+    {
+        "id": "faq-009",
+        "category": "product",
+        "question": "What devices are compatible with USB-C chargers?",
+        "answer": "Our 60W USB-C charger is compatible with most modern laptops, tablets, and smartphones that support USB Power Delivery (USB-PD). This includes MacBooks, Dell XPS, HP Spectre, iPad Pro, and many Android phones. Always check your device's power requirements - the charger will automatically adjust to the maximum supported wattage up to 60W.",
+        "keywords": [
+            "usb-c",
+            "charger",
+            "compatible",
+            "power",
+            "laptop"
+        ],
+        "related_products": [
+            "PROD-1007"
+        ]
+    },
+    {
+        "id": "faq-010",
+        "category": "product",
+        "question": "Is the laptop backpack water-resistant or waterproof?",
+        "answer": "Our UrbanPro backpack is water-resistant, meaning it can withstand light rain and splashes. However, it is not fully waterproof and should not be submerged in water. The materials will repel water for a short time, protecting your devices during unexpected weather. For heavy rain, we recommend using a rain cover.",
+        "keywords": [
+            "backpack",
+            "waterproof",
+            "water-resistant",
+            "rain",
+            "protection"
+        ],
+        "related_products": [
+            "PROD-1008"
+        ]
+    },
+    {
+        "id": "faq-011",
+        "category": "technical",
+        "question": "What is DPI and why does it matter for a mouse?",
+        "answer": "DPI (Dots Per Inch) measures mouse sensitivity - how far the cursor moves on screen relative to physical mouse movement. Higher DPI means faster cursor movement. Our M15 mouse offers 800-3200 DPI adjustment, letting you choose precision for detailed work (lower DPI) or fast movement for gaming (higher DPI). Most office users prefer 1200-1600 DPI.",
+        "keywords": [
+            "dpi",
+            "mouse",
+            "sensitivity",
+            "cursor",
+            "speed"
+        ],
+        "related_products": [
+            "PROD-1002"
+        ]
+    },
+    {
+        "id": "faq-012",
+        "category": "technical",
+        "question": "What is the difference between IPS and TN panels?",
+        "answer": "IPS (In-Plane Switching) panels offer superior color accuracy and viewing angles, making them ideal for photo/video editing and multi-monitor setups. TN (Twisted Nematic) panels are faster with lower response times, preferred for competitive gaming. Our Vision27 monitor uses IPS technology for professional-grade color reproduction with 99% sRGB coverage.",
+        "keywords": [
+            "ips",
+            "panel",
+            "monitor",
+            "display",
+            "color"
+        ],
+        "related_products": [
+            "PROD-1006"
+        ]
+    },
+    {
+        "id": "faq-013",
+        "category": "technical",
+        "question": "What does IPX4 water resistance rating mean?",
+        "answer": "IPX4 means the device is protected against water splashes from any direction. For our S10 earbuds, this means they can handle sweat during workouts and light rain, but should not be submerged in water or used while swimming. The 'X' indicates no specific dust protection rating, while '4' is the water protection level.",
+        "keywords": [
+            "ipx4",
+            "water resistance",
+            "rating",
+            "waterproof",
+            "earbuds"
+        ],
+        "related_products": [
+            "PROD-1003"
+        ]
+    },
+    {
+        "id": "faq-014",
+        "category": "comparison",
+        "question": "What's the difference between the X200 headphones and S10 earbuds?",
+        "answer": "The X200 are over-ear wireless headphones with 30-hour battery life, excellent noise cancellation, and superior sound quality for extended listening. The S10 are true wireless earbuds with 6-hour battery (24h with case), more portable, and better for workouts with IPX4 water resistance. Choose X200 for home/office use and long flights, S10 for portability and active lifestyle.",
+        "keywords": [
+            "comparison",
+            "difference",
+            "headphones",
+            "earbuds",
+            "which"
+        ],
+        "related_products": [
+            "PROD-1001",
+            "PROD-1003"
+        ]
+    },
+    {
+        "id": "faq-015",
+        "category": "troubleshooting",
+        "question": "My Bluetooth headphones won't pair with my device. What should I do?",
+        "answer": "Try these steps: 1) Turn off Bluetooth on your device and turn it back on. 2) Put the headphones in pairing mode (usually holding the power button for 5-7 seconds until LED flashes). 3) Forget/remove the device from previously paired devices list. 4) Restart both devices. 5) Ensure headphones are charged and within 1 meter during pairing. If issues persist, reset the headphones by holding power+volume down for 10 seconds.",
+        "keywords": [
+            "pairing",
+            "bluetooth",
+            "connection",
+            "not working",
+            "troubleshoot"
+        ],
+        "related_products": [
+            "PROD-1001",
+            "PROD-1003"
+        ]
+    },
+    {
+        "id": "faq-016",
+        "category": "account",
+        "question": "How do I track my order?",
+        "answer": "You can track your order using the order ID (format: ORD-XXXX) provided in your confirmation email. Simply provide the order ID to our customer service, and we'll give you the current status, tracking number, and estimated delivery date. Tracking updates happen daily at 9 AM CET.",
+        "keywords": [
+            "track",
+            "tracking",
+            "order",
+            "status",
+            "delivery"
+        ],
+        "related_products": []
+    },
+    {
+        "id": "faq-017",
+        "category": "account",
+        "question": "Can I cancel my order?",
+        "answer": "Yes, you can cancel your order within 24 hours of placement if it hasn't been shipped yet. Orders in 'processing' status can be cancelled if they're less than 24 hours old. Once shipped, you cannot cancel but can return the item once received. Orders in 'delivered' or 'cancelled' status cannot be cancelled.",
+        "keywords": [
+            "cancel",
+            "cancellation",
+            "order",
+            "stop",
+            "undo"
+        ],
+        "related_products": []
+    },
+    {
+        "id": "faq-018",
+        "category": "sustainability",
+        "question": "Are your products environmentally friendly?",
+        "answer": "We are committed to sustainability. Our packaging uses 90% recycled materials and is fully recyclable. Products comply with EU energy efficiency standards. We partner with manufacturers who follow ethical labor practices. Our devices are designed for longevity with replaceable parts where possible, reducing e-waste.",
+        "keywords": [
+            "environment",
+            "sustainable",
+            "eco-friendly",
+            "green",
+            "recycling"
+        ],
+        "related_products": []
+    },
+    {
+        "id": "faq-019",
+        "category": "product",
+        "question": "Do you offer student discounts?",
+        "answer": "Yes! We offer 10% student discount on most products. Verify your student status through our partner platform during checkout. The discount applies to keyboards, mice, monitors, and audio products. Discounts cannot be combined with other promotions. Valid student ID or enrollment certificate required.",
+        "keywords": [
+            "student",
+            "discount",
+            "education",
+            "price",
+            "cheaper"
+        ],
+        "related_products": []
+    },
+    {
+        "id": "faq-020",
+        "category": "technical",
+        "question": "What is USB Power Delivery (USB-PD)?",
+        "answer": "USB-PD is a fast-charging standard that allows higher power transfer through USB-C cables. It intelligently negotiates power requirements between charger and device, delivering optimal charging speed safely. Our 60W USB-C charger supports USB-PD, charging compatible laptops, tablets and phones faster than standard USB charging. It can charge a MacBook Air to 50% in about 30 minutes.",
+        "keywords": [
+            "usb-pd",
+            "power delivery",
+            "fast charging",
+            "usb-c",
+            "charging"
+        ],
+        "related_products": [
+            "PROD-1007"
+        ]
+    }
+]

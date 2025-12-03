@@ -66,7 +66,8 @@ class BaseAgent(ABC):
         """Validate order ID format"""
         return bool(re.match(r"^ORD-\d{4}$", order_id))
 
-    def get_order_id(self, message_content: str, context: AgentContext) -> str:
+    def get_order_id(self, message_content: str, context: AgentContext) -> str | None:
+        """Extract order ID from message or context."""
         order_id = self.extract_order_id(message_content)
         if not order_id and "order_id" in context.extracted_entities:
             order_id = context.extracted_entities["order_id"]
@@ -75,3 +76,43 @@ class BaseAgent(ABC):
             return None
 
         return order_id
+
+    def create_error_response(
+        self,
+        message: str,
+        confidence: float = 0.0,
+        requires_user_input: bool = True,
+    ) -> AgentResponse:
+        """Standardized error response."""
+        return AgentResponse(
+            response=message,
+            agent_name=self.name,
+            tool_calls=[],
+            handover=None,
+            next_agent=None,
+            updated_context=None,
+            confidence=confidence,
+            requires_user_input=requires_user_input,
+        )
+
+    def create_order_id_request_response(self) -> AgentResponse:
+        """When order ID is not found in the message or context."""
+        return self.create_error_response(
+            "Could you please provide your order ID? It should be in the format ORD-XXXX (for example, ORD-1234).",
+            confidence=1.0,
+        )
+
+    def create_invalid_order_format_response(self, order_id: str) -> AgentResponse:
+        """Response for invalid order ID format."""
+        return self.create_error_response(
+            f"The order ID '{order_id}' doesn't appear to be in the correct format. "
+            f"Order IDs should be in the format ORD-XXXX (for example, ORD-1234). "
+            f"Could you please check and provide the correct order ID?"
+        )
+
+    def create_order_not_found_response(self, order_id: str) -> AgentResponse:
+        """Response for order not found."""
+        return self.create_error_response(
+            f"The order ID '{order_id}' doesn't exist in our system. "
+            f"Could you please check and provide the correct order ID?"
+        )

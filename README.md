@@ -4,8 +4,11 @@
 
 # change data_io to backend api seprately hosted
 
-# refactor for redundant code 
+# refactor for redundant code
 
-# add docker code 
+# add docker code
 
-# add RAG for FAQ and generate more mock data 
+# add RAG for FAQ and generate more mock data
+
+
+# only user should be able to cancel order placed by themself
