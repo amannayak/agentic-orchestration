@@ -24,7 +24,6 @@ dev = [
 rag = [
     { name = "fastembed" },
     { name = "flashrank" },
-    { name = "numpy" },
     { name = "qdrant-client" },
 ]
 
@@ -41,7 +40,6 @@ dev = [{ name = "ipython", specifier = ">=9.7.0" }]
 rag = [
     { name = "fastembed", specifier = ">=0.7.3" },
     { name = "flashrank", specifier = ">=0.2.10" },
-    { name = "numpy", specifier = ">=2.3.5" },
     { name = "qdrant-client", specifier = ">=1.16.1" },
 ]
 

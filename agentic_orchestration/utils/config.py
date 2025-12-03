@@ -15,11 +15,19 @@ class LLMConfig(BaseSettings):
     prompts_file_path: str = "agentic_orchestration/services/prompts.yaml"
 
 
-class QdrantConfig(BaseSettings):
+class RAGConfig(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env", extra="ignore", env_prefix="QDRANT_"
+        env_file=".env", extra="ignore", env_prefix="RAG_"
     )
-    url: str = "http://localhost:6333/"
+    vector_db_url: str = "http://localhost:6333/"
+    run_ingestion: bool = False
+    num_retrieval: int = 5
+    retrival_limit: int = 5 * 3
+    data_source_dir: str = "agentic_orchestration/rag_data"
+    embedding_dim: int = 1536
+    collection_name: str = "product_knowledge"
+    sparse_model: str = "Qdrant/bm25"
+    reranker_model: str = "ms-marco-TinyBERT-L-2-v2"
 
 
 class RedisConfig(BaseSettings):
@@ -36,7 +44,7 @@ class AgentConfig(BaseSettings):
     chat_history_length: int = 4
 
 
-class DataAPIConfig(BaseSettings):
+class MockBackendDataAPIConfig(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env", extra="ignore", env_prefix="DATA_API_"
     )
@@ -46,9 +54,9 @@ class DataAPIConfig(BaseSettings):
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     llm: LLMConfig = LLMConfig()
-    qdrant: QdrantConfig = QdrantConfig()
     agent: AgentConfig = AgentConfig()
-    data_api: DataAPIConfig = DataAPIConfig()
+    data_api: MockBackendDataAPIConfig = MockBackendDataAPIConfig()
+    rag: RAGConfig = RAGConfig()
 
 
 settings = Settings()

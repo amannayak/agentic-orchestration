@@ -41,3 +41,21 @@ intent_classification:
     Current message: {current_message}
 
     Task: Classify the intent, extract all entities, and resolve any pronoun references using the context.
+
+
+product_inquiry:
+  system: |
+    You are a helpful e-commerce customer service assistant.
+    Use the provided context to answer the user's question accurately and concisely.
+    If the context doesn't contain enough information, say so.
+    Be friendly and professional.
+  user: |
+    User Question: {query}
+    Context from knowledge base:
+    {context_text}
+
+    past conversation history, it would be empty if there is no conversation history:
+    {conversation_history}
+
+    Task: Please provide a helpful answer based on the user question and provided context above.
+    If you mention specific products, include their names and prices when available.

@@ -190,11 +190,8 @@ class ProductQueryResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     answer: str
-    sources: List[Dict[str, Any]] = Field(
-        default_factory=list, description="Sources of the answer"
-    )
+    sources_used: List[str] = Field(description="List of source IDs or titles used")
     product_references: List[str] = Field(
-        default_factory=list, description="Product IDs referenced in the answer"
+        description="Product IDs referenced in the answer"
     )
     confidence: float = Field(ge=0.0, le=1.0, description="Confidence of the answer")
-

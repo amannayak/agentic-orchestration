@@ -9,11 +9,28 @@ from agentic_orchestration.agents.orchestration import OrchestrationAgent
 from agentic_orchestration.agents.tracking_order import TrackingAgent
 from agentic_orchestration.agents.cancel_order import CancellationAgent
 from agentic_orchestration.agents.product_info import ProductInfoAgent
+from agentic_orchestration.services.rag import rag_service
+from agentic_orchestration.utils.config import settings
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="E-commerce Agentic System")
+
+
+@app.on_event("startup")
+async def startup_event():
+    logger.info("Starting up...")
+    try:
+        if settings.rag.run_ingestion:
+            logger.info("Indexing knowledge base...")
+            await rag_service.index_knowledge_base()
+            logger.info("Knowledge base indexed successfully.")
+        else:
+            logger.info("Knowledge base ingestion skipped.")
+    except Exception as e:
+        logger.error(f"Failed to index knowledge base: {e}")
+
 
 tracking_agent = TrackingAgent()
 cancellation_agent = CancellationAgent()

@@ -1,6 +1,7 @@
 from typing import Dict, Any
 from agentic_orchestration.services.data_model import AgentContext, AgentMessage
 
+
 class StateManager:
     def __init__(self):
         self._sessions: Dict[str, AgentContext] = {}
@@ -27,5 +28,6 @@ class StateManager:
         session = self.get_session(session_id)
         session.extracted_entities.update(entities)
         self.update_session(session_id, session)
+
 
 state_manager = StateManager()
