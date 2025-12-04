@@ -53,7 +53,7 @@ class TrackingAgent(BaseAgent):
         )
 
         tracking_info = self._create_tracking_info(order_id, order_data)
-        return self._format_tracking_response(tracking_info, tool_calls)
+        return self._format_tracking_response(tracking_info, tool_calls, context)
 
     def _create_tracking_info(self, order_id: str, order_data: dict) -> TrackingInfo:
         return TrackingInfo(
@@ -66,7 +66,7 @@ class TrackingAgent(BaseAgent):
         )
 
     def _format_tracking_response(
-        self, tracking: TrackingInfo, tool_calls: list
+        self, tracking: TrackingInfo, tool_calls: list, context: AgentContext
     ) -> AgentResponse:
         status_display = tracking.status.replace("_", " ").title()
 
@@ -112,4 +112,8 @@ class TrackingAgent(BaseAgent):
             agent_name=self.name,
             tool_calls=tool_calls,
             confidence=1.0,
+            updated_context=AgentContext(
+                session_id=context.session_id,
+                extracted_entities={"order_id": tracking.order_id},
+            ),
         )

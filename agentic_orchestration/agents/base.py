@@ -7,6 +7,7 @@ from agentic_orchestration.services.data_model import (
     AgentContext,
     AgentResponse,
 )
+from agentic_orchestration.utils.config import settings
 import re
 
 logger = logging.getLogger(__name__)
@@ -22,6 +23,7 @@ class BaseAgent(ABC):
 
     def __init__(self, name: str):
         self.name = name
+        self.num_last_messages = settings.agent.chat_history_length
         self.logger = logging.getLogger(f"agent.{name}")
 
     @abstractmethod
@@ -116,3 +118,14 @@ class BaseAgent(ABC):
             f"The order ID '{order_id}' doesn't exist in our system. "
             f"Could you please check and provide the correct order ID?"
         )
+
+    def build_conversation_context(self, context: AgentContext) -> str:
+        if not context.conversation_history:
+            return "No previous conversation."
+
+        recent_messages = context.conversation_history[-self.num_last_messages :]
+        lines = []
+        for msg in recent_messages:
+            lines.append(f"{msg.role.lower()}: {msg.content}")
+
+        return "\n".join(lines)

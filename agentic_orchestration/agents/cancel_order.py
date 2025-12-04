@@ -124,7 +124,10 @@ class CancellationAgent(BaseAgent):
             tool_calls=tool_calls,
             handover=None,
             next_agent=None,
-            updated_context=None,
+            updated_context=AgentContext(
+                session_id=context.session_id,
+                extracted_entities={"order_id": order_id},
+            ),
             confidence=1.0,
             requires_user_input=False,
         )

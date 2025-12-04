@@ -1,15 +1,14 @@
 #!/bin/bash
 
 # Agentic Orchestration - Shutdown Script
-# This script stops all services
+# Stops all services using docker-compose
 
 set -e
 
 # Colors for output
-RED='\033[0;31m'
 GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
+YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 echo -e "${BLUE}========================================${NC}"
@@ -19,41 +18,24 @@ echo ""
 
 # Parse arguments
 REMOVE_VOLUMES=false
-if [ "$1" == "--volumes" ]; then
+if [ "$1" == "--volumes" ] || [ "$1" == "-v" ]; then
     REMOVE_VOLUMES=true
 fi
 
-# Stop containers
-echo -e "${YELLOW}Stopping containers...${NC}"
-docker stop agentic-orchestration 2>/dev/null || true
-docker stop mock-backend 2>/dev/null || true
-docker-compose stop qdrant 2>/dev/null || true
-echo -e "${GREEN}✓ Containers stopped${NC}"
-echo ""
+# Stop all services
+echo -e "${YELLOW}Stopping all services...${NC}"
 
-# Remove containers
-echo -e "${YELLOW}Removing containers...${NC}"
-docker rm agentic-orchestration 2>/dev/null || true
-docker rm mock-backend 2>/dev/null || true
-echo -e "${GREEN}✓ Containers removed${NC}"
-echo ""
-
-# Stop Qdrant via docker-compose
-echo -e "${YELLOW}Stopping Qdrant...${NC}"
-docker-compose down
-echo -e "${GREEN}✓ Qdrant stopped${NC}"
-echo ""
-
-# Remove volumes if requested
 if [ "$REMOVE_VOLUMES" == true ]; then
-    echo -e "${YELLOW}Removing volumes...${NC}"
     docker-compose down -v
-    echo -e "${GREEN}✓ Volumes removed${NC}"
-    echo ""
+    echo -e "${GREEN}✓ All services stopped and volumes removed${NC}"
+else
+    docker-compose down
+    echo -e "${GREEN}✓ All services stopped${NC}"
 fi
 
+echo ""
 echo -e "${BLUE}========================================${NC}"
-echo -e "${GREEN}All services stopped${NC}"
+echo -e "${GREEN}Shutdown complete${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo ""
 

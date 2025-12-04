@@ -9,7 +9,6 @@ from agentic_orchestration.services.data_model import (
 )
 import logging
 from agentic_orchestration.services.data_model import ProductQueryResult
-from agentic_orchestration.utils.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -17,7 +16,6 @@ logger = logging.getLogger(__name__)
 class ProductInfoAgent(BaseAgent):
     def __init__(self):
         super().__init__("ProductInfoAgent")
-        self.num_last_messages = settings.agent.chat_history_length
 
     async def process(
         self, message: AgentMessage, context: AgentContext
@@ -114,20 +112,7 @@ class ProductInfoAgent(BaseAgent):
 
         context_text = "\n".join(context_parts)
 
-        conversation_history = []
-        if context.conversation_history:
-            recent_messages = context.conversation_history[-self.num_last_messages :]
-            for msg in recent_messages:
-                if msg.role == "user":
-                    conversation_history.append(f"User: {msg.content}")
-                elif msg.role == "assistant":
-                    conversation_history.append(f"Assistant: {msg.content}")
-
-        conversation_context = (
-            "\n".join(conversation_history)
-            if conversation_history
-            else "No previous conversation."
-        )
+        conversation_context = self.build_conversation_context(context)
 
         try:
             system_prompt, user_prompt = llm_service.get_prompt("product_inquiry")

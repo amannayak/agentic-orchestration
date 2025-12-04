@@ -67,8 +67,15 @@ async def health():
     return {"status": "ok"}
 
 
+from fastapi import FastAPI, HTTPException, BackgroundTasks
+from agentic_orchestration.services.metrics import metrics_service
+import uuid
+
 @app.post("/chat", response_model=ChatResponse)
-async def chat_endpoint(request: ChatRequest):
+async def chat_endpoint(request: ChatRequest, background_tasks: BackgroundTasks):
+    request_id = str(uuid.uuid4())
+    metrics_service.start_request(request_id)
+    
     session_id = request.session_id
     user_message_content = request.message
     logger.info(f"Received message for session {session_id}: {user_message_content}")
@@ -90,15 +97,27 @@ async def chat_endpoint(request: ChatRequest):
         state_manager.add_message(session_id, assistant_message)
 
         if agent_response.updated_context:
-            # TODO: Update Context if needed
-            # Merge updates
-            # (keeping Simple merge for now, should be more sophisticated)
-            pass
+            if agent_response.updated_context.current_intent:
+                state_manager.set_current_intent(
+                    session_id, agent_response.updated_context.current_intent
+                )
+            if agent_response.updated_context.extracted_entities:
+                state_manager.update_extracted_entities(
+                    session_id, agent_response.updated_context.extracted_entities
+                )
 
         tool_calls_formatted = [
             {"tool": tc.tool_name, "input": tc.input_data, "result": tc.result}
             for tc in agent_response.tool_calls
         ]
+
+        background_tasks.add_task(
+            metrics_service.record_metric,
+            agent_name=agent_response.agent_name,
+            request_id=request_id,
+            success=True,
+            confidence=agent_response.confidence
+        )
 
         return ChatResponse(
             response=agent_response.response,
@@ -109,4 +128,17 @@ async def chat_endpoint(request: ChatRequest):
 
     except Exception as e:
         logger.exception("Error processing request")
+        background_tasks.add_task(
+            metrics_service.record_metric,
+            agent_name="OrchestrationAgent",
+            request_id=request_id,
+            success=False,
+            confidence=0.0
+        )
         raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/metrics")
+async def get_metrics():
+    """Get agent performance metrics."""
+    return metrics_service.get_metrics()
+

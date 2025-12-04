@@ -8,8 +8,8 @@ from agentic_orchestration.services.data_model import (
 )
 import json
 from agentic_orchestration.services.llm import llm_service
-from agentic_orchestration.utils.config import settings
 from typing import Dict
+from agentic_orchestration.services.data_model import ProductQueryResult
 
 
 class OrchestrationAgent(BaseAgent):
@@ -52,7 +52,15 @@ class OrchestrationAgent(BaseAgent):
             specialist_name == "OrchestratorAgent"
             or specialist_name not in self.specialist_agents
         ):
-            return self.create_error_response()
+            response_text = await self._generate_general_response(message.content)
+            return AgentResponse(
+                response=response_text,
+                agent_name=self.name,
+                tool_calls=[],
+                confidence=1.0,
+                requires_user_input=True,
+                updated_context=context,
+            )
 
         specialist = self.specialist_agents[specialist_name]
 
@@ -78,13 +86,23 @@ class OrchestrationAgent(BaseAgent):
             },
         )
 
+        # Ensure context updates are passed through
+        if not specialist_response.updated_context:
+            specialist_response.updated_context = context
+        else:
+            # Merge orchestrator updates (intent) with specialist updates (entities)
+            specialist_response.updated_context.current_intent = context.current_intent
+            specialist_response.updated_context.extracted_entities.update(
+                context.extracted_entities
+            )
+
         return specialist_response
 
     async def _classify_intent(
         self, message: AgentMessage, context: AgentContext
     ) -> IntentClassification:
         try:
-            converstation_context = self._build_conversation_context(context)
+            converstation_context = self.build_conversation_context(context)
             system, user = llm_service.get_prompt("intent_classification")
 
             intent_classification = await llm_service.llm_response(
@@ -173,7 +191,6 @@ class OrchestrationAgent(BaseAgent):
                 context_resolution=None,
             )
         else:
-            # Default to product info if unsure, or maybe general inquiry?
             return IntentClassification(
                 intent="general_inquiry",
                 specialist_agent="OrchestratorAgent",
@@ -182,19 +199,6 @@ class OrchestrationAgent(BaseAgent):
                 confidence=0.5,
                 context_resolution=None,
             )
-
-    def _build_conversation_context(self, context: AgentContext) -> str:
-        if not context.conversation_history:
-            return "No previous conversation."
-
-        recent_messages = context.conversation_history[
-            -settings.agent.chat_history_length :
-        ]
-        lines = []
-        for msg in recent_messages:
-            lines.append(f"{msg.role.lower()}: {msg.content}")
-
-        return "\n".join(lines)
 
     def _update_context(
         self, context: AgentContext, intent_analysis: IntentClassification
@@ -225,20 +229,23 @@ class OrchestrationAgent(BaseAgent):
         )
         return context
 
-    # def _create_fallback_response(self) -> AgentResponse:
-    #     return AgentResponse(
-    #         response="I'm not sure how to help with that. I can assist you with:\n\n• Cancelling orders\n• Tracking orders\n• Answering product questions\n\nWhat would you like help with?",
-    #         agent_name=self.name,
-    #         tool_calls=[],
-    #         confidence=0.0,
-    #         requires_user_input=True,
-    #     )
+    async def _generate_general_response(self, query: str) -> str:
+        """Generates a polite fallback response using LLM."""
+        try:
+            system_prompt, user_prompt = llm_service.get_prompt("general_inquiry")
 
-    # def _create_error_response(self, message: str) -> AgentResponse:
-    #     return AgentResponse(
-    #         response=message,
-    #         agent_name=self.name,
-    #         tool_calls=[],
-    #         confidence=0.0,
-    #         requires_user_input=True,
-    #     )
+            response = await llm_service.llm_response(
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt.format(query=query)},
+                ],
+                response_model=ProductQueryResult,
+            )
+            return response.answer
+
+        except Exception as e:
+            self.logger.error(f"Error generating general response: {e}")
+            return (
+                "I can currently assist you with **tracking orders**, **cancelling orders**, and **product information**.\n\n"
+                "For placing new orders or other requests, please visit our website or contact customer support."
+            )

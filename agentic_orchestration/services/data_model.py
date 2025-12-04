@@ -77,7 +77,7 @@ class AgentResponse(BaseModel):
     next_agent: str | None = Field(
         None, description="Which agent should be called next, if any"
     )
-    updated_context: Dict[str, Any] | None = Field(
+    updated_context: AgentContext | None = Field(
         None, description="Context updates to persist"
     )
     confidence: float = Field(

@@ -2,18 +2,50 @@
 
 > **Multi-Agent E-commerce Customer Service System**
 
-A production-ready agentic orchestration system that uses specialized AI agents to handle e-commerce customer service queries. Built with FastAPI, OpenAI, and RAG (Retrieval Augmented Generation).
+An agentic orchestration system that uses specialized agents to handle e-commerce customer service queries.
 
-## 🎯 Overview
+## Highlights
+
+**Quick summary of delivered features for evaluation:**
+
+- **Multi-Agent Architecture**: 
+  - **Orchestrator**: Intelligent routing using Open AI compatible LLM API models.
+  - **Specialists**: Tracking (API), Cancellation (API + Logic), Product Info (RAG).
+- **Advanced RAG**: 
+  - Uses **Qdrant** vector DB and **Flashrank** for high-quality product answers.
+- **Performance Metrics**: 
+  - Dedicated `/metrics` endpoint tracking latency, request count, and confidence scores.
+- **Robust Implementation**: 
+  - Fully containerized with **Docker & Docker Compose**.
+  - **FastAPI** backend with auto-generated Swagger documentation.
+  - Robust error handling and fallback mechanisms.
+- **Structured Outputs**: 
+  - All agents return strict JSON schemas for predictable integration.
+
+## Table of Contents
+- [Challenge Highlights](#challenge-highlights)
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [API Reference](#api-reference)
+- [Development](#development)
+- [Configuration](#configuration)
+- [Project Structure](#project-structure)
+- [Agent Behaviors](#agent-behaviors)
+- [Agent JSON Schemas](#agent-json-schemas)
+- [Troubleshooting](#troubleshooting)
+
+## Overview
 
 This system demonstrates a **hierarchical multi-agent architecture** where an orchestrator agent intelligently routes customer queries to specialized agents:
 
-- 🎯 **OrchestrationAgent**: Classifies intent and routes to specialists
-- 📦 **TrackingAgent**: Handles order status and tracking queries
-- ❌ **CancellationAgent**: Processes order cancellation requests
-- 💡 **ProductInfoAgent**: Answers product questions using RAG
+- **OrchestrationAgent**: Classifies intent and routes to specialists
+- **TrackingAgent**: Handles order status and tracking queries
+- **CancellationAgent**: Processes order cancellation requests
+- **ProductInfoAgent**: Answers product questions using RAG
 
-## 🏗️ Architecture
+## Architecture
 
 ### System Flow
 
@@ -32,11 +64,11 @@ sequenceDiagram
 
     User->>API: POST /chat {message}
     API->>Orch: Route message
-    
+
     Note over Orch,LLM: Intent Classification
     Orch->>LLM: Classify intent
     LLM-->>Orch: Intent + entities
-    
+
     alt Order Tracking
         Orch->>Track: Route to TrackingAgent
         Track->>Mock: GET /orders/{id}
@@ -61,7 +93,7 @@ sequenceDiagram
         LLM-->>Product: Final response
         Product-->>Orch: Formatted response
     end
-    
+
     Orch-->>API: AgentResponse
     API-->>User: JSON response
 ```
@@ -71,13 +103,13 @@ sequenceDiagram
 ```mermaid
 graph TB
     subgraph "External Services"
-        LLM[🤖 LLM API<br/>OpenAI/Gemini/Claude<br/>Compatible]
-        MockAPI[🎭 Mock Backend<br/>Orders & Products]
+        LLM[LLM API<br/>OpenAI/Gemini/Claude<br/>Compatible]
+        MockAPI[Mock Backend<br/>Orders & Products]
     end
 
     subgraph "Client"
-        User[👤 User]
-        Browser[🌐 Browser<br/>Swagger UI]
+        User[User]
+        Browser[Browser<br/>Swagger UI]
     end
 
     subgraph "API Gateway"
@@ -85,41 +117,41 @@ graph TB
     end
 
     subgraph "Agent Layer"
-        Orch[🎯 Orchestrator<br/>Intent Routing]
-        Track[📦 Tracking<br/>Order Status]
-        Cancel[❌ Cancellation<br/>Order Cancel]
-        Product[💡 Product Info<br/>RAG-based Q&A]
+        Orch[Orchestrator<br/>Intent Routing]
+        Track[Tracking<br/>Order Status]
+        Cancel[Cancellation<br/>Order Cancel]
+        Product[Product Info<br/>RAG-based Q&A]
     end
 
     subgraph "Service Layer"
-        LLMService[📡 LLM Service<br/>API Client]
-        RAGService[🔍 RAG Service<br/>Search + Rerank]
-        StateService[💾 State Manager<br/>Session History]
+        LLMService[LLM Service<br/>API Client]
+        RAGService[RAG Service<br/>Search + Rerank]
+        StateService[State Manager<br/>Session History]
     end
 
     subgraph "Data Layer"
-        Qdrant[📊 Qdrant<br/>Vector Database]
+        Qdrant[Qdrant<br/>Vector Database]
     end
 
     User -->|HTTP Request| FastAPI
     Browser -->|Interactive Docs| FastAPI
     FastAPI --> Orch
-    
+
     Orch -->|Route| Track
     Orch -->|Route| Cancel
     Orch -->|Route| Product
-    
+
     Orch <-->|Classify Intent| LLMService
     Track <-->|Fetch Order| MockAPI
     Cancel <-->|Cancel Order| MockAPI
     Product -->|Search Docs| RAGService
-    
+
     RAGService <-->|Embeddings| LLMService
     RAGService <-->|Vector Search| Qdrant
     Product <-->|Generate Answer| LLMService
-    
+
     LLMService <-->|API Calls| LLM
-    
+
     Orch --> StateService
     Track --> StateService
     Cancel --> StateService
@@ -134,7 +166,7 @@ graph TB
     style LLM fill:#E74C3C
 ```
 
-## ✨ Features
+## Features
 
 - **Intent Classification**: Automatic routing based on user query
 - **Multi-Turn Conversations**: Session-based conversation history
@@ -144,7 +176,7 @@ graph TB
 - **Docker Ready**: Full containerization with docker-compose
 - **API Documentation**: Auto-generated Swagger UI
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -159,21 +191,25 @@ cd agentic-orchestration
 
 # Copy and configure environment variables
 cp .env.example .env
-# Edit .env and add your OpenAI API key
+# Edit .env and add your OpenAI compatible LLM API key
 ```
 
 ### 2. Start Services
 
+**Option A: Using helper script**
 ```bash
-# One-command startup
+# One-command startup (uses docker-compose)
 ./start.sh
 ```
 
-This will:
-1. ✅ Start Qdrant vector database
-2. ✅ Build and start mock backend (port 8089)
-3. ✅ Build and start agent service (port 8081)
-4. ✅ Run health checks
+**Option B: Using docker-compose directly**
+```bash
+# Build and start all services
+docker-compose up --build -d
+
+# View logs
+docker-compose logs -f agent-service
+```
 
 ### 3. Test the API
 
@@ -212,13 +248,18 @@ curl -X POST http://localhost:8081/chat \
 ### 4. Stop Services
 
 ```bash
+# Stop all services (keep data)
 ./stop.sh
 
-# To also remove data volumes
+# Stop and remove all data
 ./stop.sh --volumes
+
+# Or use docker-compose directly
+docker-compose down          # Stop services
+docker-compose down -v       # Stop and remove volumes
 ```
 
-## 📊 API Reference
+## API Reference
 
 ### Chat Endpoint
 
@@ -246,6 +287,30 @@ curl -X POST http://localhost:8081/chat \
 }
 ```
 
+### Agent Metrics Endpoint
+
+**GET** `/metrics`
+
+Returns performance metrics for all agents.
+
+**Response:**
+```json
+{
+  "OrchestrationAgent": {
+    "request_count": 10,
+    "error_count": 0,
+    "average_latency": 1.2,
+    "average_confidence": 0.95
+  },
+  "TrackingAgent": {
+    "request_count": 5,
+    "error_count": 0,
+    "average_latency": 0.5,
+    "average_confidence": 1.0
+  }
+}
+```
+
 ### Interactive API Documentation
 
 FastAPI provides **auto-generated** interactive API documentation:
@@ -254,7 +319,7 @@ FastAPI provides **auto-generated** interactive API documentation:
 - **ReDoc**: http://localhost:8081/redoc (Clean reading format)
 - **OpenAPI JSON**: http://localhost:8081/openapi.json (Raw specification)
 
-## 🛠️ Development
+## Development
 
 ### Local Setup (without Docker)
 
@@ -275,14 +340,21 @@ uvicorn agentic_orchestration.app:app --port 8081 --reload
 ### Running with Docker Compose
 
 ```bash
-# Build and start all services
+# Start all services in foreground (see logs)
 docker-compose up --build
 
+# Start all services in background
+docker-compose up --build -d
+
 # View logs
-docker-compose logs -f agent-service
+docker-compose logs -f          # All services
+docker-compose logs -f agent-service  # Specific service
 
 # Stop all services
 docker-compose down
+
+# Stop and remove volumes
+docker-compose down -v
 ```
 
 ### RAG Data Ingestion
@@ -301,7 +373,7 @@ asyncio.run(run_ingestion())
 "
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -318,7 +390,7 @@ asyncio.run(run_ingestion())
 
 See [.env.example](.env.example) for complete reference.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 agentic-orchestration/
@@ -330,7 +402,7 @@ agentic-orchestration/
 │   │   ├── cancel_order.py    # Order cancellation
 │   │   └── product_info.py    # Product Q&A with RAG
 │   ├── services/               # Core services
-│   │   ├── llm.py             # OpenAI integration
+│   │   ├── llm.py             # OpenAI compatible LLM integration
 │   │   ├── rag.py             # RAG service (search + rerank)
 │   │   ├── state_manager.py  # Conversation state
 │   │   ├── data_model.py      # Pydantic models
@@ -350,7 +422,7 @@ agentic-orchestration/
 └── stop.sh                     # Shutdown script
 ```
 
-## 🎭 Agent Behaviors
+## Agent Behaviors
 
 ### OrchestrationAgent
 - Classifies user intent using LLM
@@ -377,7 +449,42 @@ agentic-orchestration/
 - Generates contextual responses with LLM
 - Supports multi-turn conversations
 
-## 🔧 Troubleshooting
+## Agent JSON Schemas
+
+The system uses structured JSON output for all agent interactions.
+
+### Intent Classification (Orchestrator)
+```json
+{
+  "intent": "track_order",
+  "specialist_agent": "TrackingAgent",
+  "entities": {
+    "order_id": "ORD-1234",
+    "product_name": null
+  },
+  "reasoning": "User asked for status of order ORD-1234",
+  "confidence": 0.95,
+  "context_resolution": null
+}
+```
+
+### Agent Response (All Agents)
+```json
+{
+  "response": "Your order is on the way!",
+  "agent_name": "TrackingAgent",
+  "tool_calls": [],
+  "handover": "OrchestratorAgent → TrackingAgent",
+  "updated_context": {
+    "session_id": "ses-001",
+    "extracted_entities": {"order_id": "ORD-1234"}
+  },
+  "confidence": 1.0,
+  "requires_user_input": false
+}
+```
+
+## Troubleshooting
 
 ### Services won't start
 
@@ -393,7 +500,7 @@ docker logs mock-backend
 ./stop.sh && ./start.sh
 ```
 
-### OpenAI API errors
+### LLM API errors
 
 - Verify `LLM_API_KEY` in `.env`
 - Check API quota/billing
@@ -409,4 +516,4 @@ curl http://localhost:6333/
 docker-compose restart qdrant
 ```
 
-**Built with** Python • FastAPI • LLM APIs (OpenAI-compatible) • Qdrant • Docker • uv
+**Built with** Python • FastAPI • LLM APIs (OpenAI-compatible LLM) • Qdrant • Docker • uv
